@@ -91,7 +91,7 @@ function Panel({
 
 function Identity({ assetBaseUrl }: { assetBaseUrl: string }) {
   const width = 920;
-  const height = 259;
+  const height = 260;
 
   return (
     <div
