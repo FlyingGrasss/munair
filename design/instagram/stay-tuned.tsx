@@ -73,16 +73,6 @@ function Panel({
           padding: "52px 62px 50px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <div style={{ display: "flex", width: 8, height: 8, backgroundColor: ACCENT }} />
-            <span style={{ fontSize: 16, fontWeight: 500, letterSpacing: 3 }}>{STAY_TUNED.edition}</span>
-          </div>
-          <span style={{ fontSize: 14, fontWeight: 500, letterSpacing: 3, color: "rgba(234,244,251,0.6)" }}>
-            0{slide} / 03
-          </span>
-        </div>
-
         {children}
       </div>
     </div>
