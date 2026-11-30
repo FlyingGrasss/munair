@@ -55,7 +55,7 @@ button, input, textarea, select { font: inherit; }
 .hero-link:hover { color: white; text-decoration-color: white; }
 .home-hero__image { position: relative; z-index: 1; align-self: end; justify-self: end; width: min(100%, 46rem); opacity: .92; filter: drop-shadow(0 12px 30px rgb(3 4 6 / .45)); }
 .home-hero__image img { display: block; width: 100%; height: auto; }
-.home-hero__image span { display: block; margin-top: .7rem; color: rgb(255 255 255 / .72); font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-align: right; }
+.home-hero__image span { display: block; margin-top: .7rem; color: rgb(255 255 255 / .78); font-size: .84rem; font-weight: 800; letter-spacing: .12em; text-align: center; }
 .home-hero__hashtag { text-transform: none; }
 .home-hero__footer { justify-content: space-between; border-top: 1px solid rgb(255 255 255 / .18); padding-top: 1rem; }
 
@@ -217,7 +217,7 @@ button, input, textarea, select { font: inherit; }
   .home-hero__intro { max-width: 20rem; margin-top: 1.8rem; font-size: .92rem; line-height: 1.62; }
   .home-hero__actions { gap: 1rem; margin-top: 1.7rem; }
   .home-hero__image { display: block; align-self: flex-end; width: min(100%, 26rem); margin-top: 1.2rem; justify-self: auto; opacity: .95; }
-  .home-hero__image span { margin-top: .5rem; font-size: .62rem; }
+  .home-hero__image span { margin-top: .5rem; font-size: .72rem; }
   .home-hero__footer { display: grid; grid-template-columns: 1fr auto; gap: .7rem; font-size: .54rem; }
   .home-hero__footer span:last-child { grid-column: 1 / -1; border-top: 1px solid rgb(255 255 255 / .12); padding-top: .65rem; }
   .session-countdown-band { background: var(--paper); }
@@ -275,7 +275,7 @@ button, input, textarea, select { font: inherit; }
   .hero-cta svg, .hero-link svg { width: clamp(.9rem, 1vw, 1.15rem); }
   .hero-link { font-size: .75vw; }
   .home-hero__image { width: 100%; }
-  .home-hero__image span { margin-top: .7vw; font-size: clamp(.62rem, .72vw, .78rem); }
+  .home-hero__image span { margin-top: .7vw; font-size: clamp(.75rem, .85vw, .9rem); }
   .home-hero__footer { gap: 2vw; padding-top: 1vw; }
   .application-grid { gap: 1rem; }
 }
