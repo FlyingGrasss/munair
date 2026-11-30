@@ -48,7 +48,7 @@ export default async function Home() {
             </div>
           </FadeIn>
           <div className="home-hero__image">
-            <Image src="/munair_logo_mark.png" alt="MUNAIR globe and wings emblem" width={880} height={385} priority />
+            <Image src="/design/instagram/stay-photo-transparent.png" alt="MUNAIR globe and wings emblem" width={1118} height={313} priority />
             <span>Wings of diplomacy</span>
           </div>
         </div>
