@@ -5,9 +5,12 @@ import { type CommitteeDesign } from "./data";
 const SANS = "DM Sans";
 const LOGO_RATIO = 880 / 385;
 
+export type Tone = "blue" | "natural";
+
 type SlideProps = {
   design: CommitteeDesign;
   assetBaseUrl: string;
+  tone?: Tone;
 };
 
 function Logo({ assetBaseUrl, height }: { assetBaseUrl: string; height: number }) {
@@ -27,6 +30,7 @@ function ImageLayer({
   assetBaseUrl,
   overlay,
   position,
+  tone = "blue",
 }: SlideProps & { overlay: number; position: string }) {
   return (
     <>
@@ -53,8 +57,8 @@ function ImageLayer({
           width: 1080,
           height: 1350,
           display: "flex",
-          backgroundColor: "#041426",
-          opacity: overlay,
+          backgroundColor: tone === "blue" ? "#0e459a" : "#041426",
+          opacity: tone === "blue" ? 0.42 : 0.1,
         }}
       />
       <div
@@ -80,6 +84,7 @@ function Frame({
   label,
   overlay,
   position = "center",
+  tone = "blue",
 }: SlideProps & { children: ReactNode; label: string; overlay: number; position?: string }) {
   return (
     <div
@@ -95,7 +100,7 @@ function Frame({
         textShadow: "0 2px 14px rgba(0,0,0,0.45)",
       }}
     >
-      <ImageLayer design={design} assetBaseUrl={assetBaseUrl} overlay={overlay} position={position} />
+      <ImageLayer design={design} assetBaseUrl={assetBaseUrl} overlay={overlay} position={position} tone={tone} />
 
       <div
         style={{
@@ -187,9 +192,9 @@ function Title({ design }: { design: CommitteeDesign }) {
   );
 }
 
-function CommitteePost({ design, assetBaseUrl }: SlideProps) {
+function CommitteePost({ design, assetBaseUrl, tone = "blue" }: SlideProps) {
   return (
-    <Frame design={design} assetBaseUrl={assetBaseUrl} label={design.kicker} overlay={0.24} position={design.imagePosition ?? "center"}>
+    <Frame design={design} assetBaseUrl={assetBaseUrl} label={design.kicker} overlay={0.24} position={design.imagePosition ?? "center"} tone={tone}>
       <div style={{ display: "flex", flex: 1, flexDirection: "column", paddingTop: 28 }}>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <Title design={design} />
@@ -277,6 +282,6 @@ function CommitteePost({ design, assetBaseUrl }: SlideProps) {
   );
 }
 
-export function CommitteeSlide({ design, assetBaseUrl }: SlideProps & { slide: number }) {
-  return <CommitteePost design={design} assetBaseUrl={assetBaseUrl} />;
+export function CommitteeSlide({ design, assetBaseUrl, tone = "blue" }: SlideProps & { slide: number }) {
+  return <CommitteePost design={design} assetBaseUrl={assetBaseUrl} tone={tone} />;
 }

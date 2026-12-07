@@ -1,17 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { DESIGN_LIST, INSTAGRAM_SIZE, SLIDES_PER_COMMITTEE, STAY_TUNED, STAY_TUNED_SLIDES } from "@/design/instagram/data";
+import { DESIGN_LIST, INSTAGRAM_SIZE, STAY_TUNED, STAY_TUNED_SLIDES } from "@/design/instagram/data";
 
 export const metadata: Metadata = {
   title: "Instagram design studio",
   robots: { index: false, follow: false },
 };
 
-const SLIDES = Array.from({ length: SLIDES_PER_COMMITTEE }, (_, index) => index + 1);
+const TONES = [
+  { id: "blue", label: "Blue tone" },
+  { id: "natural", label: "Natural tone" },
+] as const;
 
-function SlideFigure({ slug, name, slide }: { slug: string; name: string; slide: number }) {
-  const src = `/api/design/instagram/${slug}/${slide}`;
+function SlideFigure({
+  slug,
+  name,
+  slide,
+  tone,
+}: {
+  slug: string;
+  name: string;
+  slide: number;
+  tone?: "blue" | "natural";
+}) {
+  const src = `/api/design/instagram/${slug}/${slide}${tone ? `?tone=${tone}` : ""}`;
 
   return (
     <figure className="min-w-0">
@@ -26,7 +39,9 @@ function SlideFigure({ slug, name, slide }: { slug: string; name: string; slide:
         />
       </a>
       <figcaption className="mt-2 flex items-center justify-between gap-3 text-xs">
-        <span className="font-bold uppercase tracking-[.14em] text-[var(--muted)]">Slide 0{slide}</span>
+        <span className="font-bold uppercase tracking-[.14em] text-[var(--muted)]">
+          {tone ? `${tone} · ` : ""}Slide 0{slide}
+        </span>
         <Link
           href={src}
           target="_blank"
@@ -76,25 +91,23 @@ export default function InstagramDesignStudioPage() {
           </div>
         </section>
 
-        {DESIGN_LIST.map((design) => (
-          <section key={design.slug} aria-labelledby={`${design.slug}-title`}>
+        {TONES.map((tone) => (
+          <section key={tone.id} aria-labelledby={`${tone.id}-title`}>
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-5">
               <div>
-                <p className="eyebrow text-[var(--blue)]">
-                  {design.order} · {design.abbr}
-                </p>
-                <h2 id={`${design.slug}-title`} className="mt-1 font-display text-4xl tracking-[-.02em]">
-                  {design.name}
+                <p className="eyebrow text-[var(--blue)]">Committee series · {tone.id}</p>
+                <h2 id={`${tone.id}-title`} className="mt-1 font-display text-4xl tracking-[-.02em]">
+                  {tone.label}
                 </h2>
               </div>
               <p className="text-xs font-bold uppercase tracking-[.14em] text-[var(--muted)]">
-                /api/design/instagram/{design.slug}/1
+                1 image per committee
               </p>
             </div>
 
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              {SLIDES.map((slide) => (
-                <SlideFigure key={slide} slug={design.slug} name={design.name} slide={slide} />
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {DESIGN_LIST.map((design) => (
+                <SlideFigure key={design.slug} slug={design.slug} name={design.name} slide={1} tone={tone.id} />
               ))}
             </div>
           </section>

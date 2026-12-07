@@ -23,10 +23,12 @@ export async function GET(
   const slide = Number.parseInt(slideParam, 10);
   const fonts = await getInstagramFonts();
   const assetBaseUrl = new URL("/", request.url).origin;
-  const requestedVariant = Number.parseInt(new URL(request.url).searchParams.get("v") ?? "1", 10);
+  const searchParams = new URL(request.url).searchParams;
+  const requestedVariant = Number.parseInt(searchParams.get("v") ?? "1", 10);
   const variant = Number.isInteger(requestedVariant)
     ? Math.min(STAY_TUNED_VARIANTS, Math.max(1, requestedVariant))
     : 1;
+  const tone = searchParams.get("tone") === "natural" ? "natural" : "blue";
   const headers = { "Cache-Control": "no-store" };
 
   if (slug === STAY_TUNED.slug) {
@@ -47,7 +49,7 @@ export async function GET(
     return new Response("Design not found", { status: 404 });
   }
 
-  return new ImageResponse(<CommitteeSlide design={design} slide={slide} assetBaseUrl={assetBaseUrl} />, {
+  return new ImageResponse(<CommitteeSlide design={design} slide={slide} assetBaseUrl={assetBaseUrl} tone={tone} />, {
     ...INSTAGRAM_SIZE,
     fonts,
     headers,
