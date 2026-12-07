@@ -49,7 +49,7 @@ export default function InstagramDesignStudioPage() {
           Instagram design studio.
         </h1>
         <p className="mt-5 max-w-xl text-sm leading-7 text-[var(--muted)]">
-          Two-slide committee carousels plus standalone posts, rendered from code at {INSTAGRAM_SIZE.width}×
+          Single-image committee posts plus standalone teasers, rendered from code at {INSTAGRAM_SIZE.width}×
           {INSTAGRAM_SIZE.height}. Edit the copy in{" "}
           <code className="rounded bg-[var(--ice)] px-1.5 py-0.5">design/instagram/data.ts</code> and refresh this page.
         </p>

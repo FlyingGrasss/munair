@@ -1,6 +1,6 @@
 export const INSTAGRAM_SIZE = { width: 1080, height: 1350 } as const;
 
-export const SLIDES_PER_COMMITTEE = 2;
+export const SLIDES_PER_COMMITTEE = 1;
 export const STAY_TUNED_SLIDES = 3;
 export const STAY_TUNED_VARIANTS = 4;
 
@@ -64,7 +64,7 @@ export const COMMITTEE_DESIGNS: Record<string, CommitteeDesign> = {
   },
   disec: {
     slug: "disec",
-    order: "02",
+    order: "01",
     abbr: "DISEC",
     name: "Disarmament & International Security",
     kicker: "General Assembly · First Committee",
@@ -89,7 +89,7 @@ export const COMMITTEE_DESIGNS: Record<string, CommitteeDesign> = {
   },
   "un-ocean": {
     slug: "un-ocean",
-    order: "03",
+    order: "04",
     abbr: "UN OCEAN",
     name: "Ocean Affairs",
     kicker: "General Assembly · Ocean Committee",
@@ -114,7 +114,7 @@ export const COMMITTEE_DESIGNS: Record<string, CommitteeDesign> = {
   },
   "age-of-discovery": {
     slug: "age-of-discovery",
-    order: "04",
+    order: "05",
     abbr: "CRISIS",
     name: "Age of Discovery",
     kicker: "Historical Crisis Committee",
@@ -137,9 +137,91 @@ export const COMMITTEE_DESIGNS: Record<string, CommitteeDesign> = {
     ],
     accent: INSTAGRAM_COLORS.blueLight,
   },
+  "un-women": {
+    slug: "un-women",
+    order: "02",
+    abbr: "UN WOMEN",
+    name: "UN Women",
+    kicker: "General Assembly · Gender Equality",
+    image: "/design/instagram/stay-bg-v3-1.jpg",
+    coverTitleSize: 166,
+    coverSubtitle: "GENDER EQUALITY & WOMEN'S RIGHTS",
+    titleLines: ["UN WOMEN"],
+    slideTwoKicker: "EQUALITY IS A POLICY CHOICE",
+    slideTwoTitle: ["HALF THE", "WORLD."],
+    motto: "Equal Voices",
+    agenda: [
+      "Women in peace and security",
+      "Economic equality and unpaid care",
+      "Ending gender-based violence",
+    ],
+    agendaDetails: [
+      "Participation, protection, and the gap between resolutions and reality.",
+      "Labour markets, care systems, and the cost of inequality.",
+      "Prevention, justice, and support for survivors.",
+    ],
+    accent: INSTAGRAM_COLORS.blueLight,
+  },
+  unesco: {
+    slug: "unesco",
+    order: "03",
+    abbr: "UNESCO",
+    name: "UNESCO",
+    kicker: "General Assembly · Education, Science & Culture",
+    image: "/design/instagram/stay-bg-v2-1.jpg",
+    coverTitleSize: 184,
+    coverSubtitle: "EDUCATION, SCIENCE & CULTURE",
+    titleLines: ["UNESCO"],
+    slideTwoKicker: "HERITAGE UNDER PRESSURE",
+    slideTwoTitle: ["MEMORY", "AT RISK."],
+    motto: "Shared Heritage",
+    agenda: [
+      "Protecting heritage in conflict",
+      "Education as a public good",
+      "AI, information and cultural memory",
+    ],
+    agendaDetails: [
+      "Conservation, restitution, and the politics of memory.",
+      "Access, quality, and the future of learning.",
+      "New technology, old stories, and who gets to tell them.",
+    ],
+    accent: INSTAGRAM_COLORS.blueLight,
+  },
+  "san-remo-conference": {
+    slug: "san-remo-conference",
+    order: "06",
+    abbr: "SAN REMO",
+    name: "San Remo Conference",
+    kicker: "Historical Committee · 1920",
+    image: "/design/instagram/stay-bg-v1-1.jpg",
+    coverTitleSize: 150,
+    coverSubtitle: "A HISTORICAL COMMITTEE · 1920",
+    titleLines: ["SAN REMO", "CONFERENCE"],
+    slideTwoKicker: "THE PEACE THAT REDREW THE MAP",
+    slideTwoTitle: ["AFTER THE", "WAR."],
+    motto: "Peace & Mandates",
+    agenda: [
+      "The postwar settlement of the Middle East",
+      "Mandates, borders and self-determination",
+      "Oil, access and great-power bargaining",
+    ],
+    agendaDetails: [
+      "Borders, promises, and the making of a new order.",
+      "Who governs, who is consulted, and who is left out.",
+      "Resources, strategy, and the price of influence.",
+    ],
+    accent: INSTAGRAM_COLORS.blueLight,
+  },
 };
 
-export const DESIGN_LIST = Object.values(COMMITTEE_DESIGNS);
+export const DESIGN_LIST = [
+  "disec",
+  "un-women",
+  "unesco",
+  "un-ocean",
+  "age-of-discovery",
+  "san-remo-conference",
+].map((slug) => COMMITTEE_DESIGNS[slug]);
 
 export function getCommitteeDesign(slug: string) {
   return COMMITTEE_DESIGNS[slug];
