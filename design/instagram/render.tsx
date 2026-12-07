@@ -32,10 +32,12 @@ function ImageLayer({
   position,
   tone = "blue",
 }: SlideProps & { overlay: number; position: string }) {
+  const image = tone === "blue" ? design.image : design.commonsImage ?? design.image;
+
   return (
     <>
       <img
-        src={`${assetBaseUrl}${design.image}`}
+        src={`${assetBaseUrl}${image}`}
         alt=""
         width={1080}
         height={1350}

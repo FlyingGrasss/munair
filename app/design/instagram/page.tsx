@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 };
 
 const TONES = [
-  { id: "blue", label: "Blue tone" },
-  { id: "natural", label: "Natural tone" },
+  { id: "blue", label: "Blue · original images" },
+  { id: "natural", label: "Natural · Wikimedia images" },
 ] as const;
 
 function SlideFigure({
