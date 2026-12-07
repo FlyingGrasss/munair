@@ -8,7 +8,6 @@ import { useEffect, useState, type MouseEvent } from "react";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { DialogContent, DialogRoot, DialogTrigger } from "@/components/ui/dialog";
-import MusicToggle from "@/components/MusicToggle";
 import { cn } from "@/lib/utils";
 import { scrollToSection } from "@/lib/scroll-to-section";
 
@@ -70,7 +69,6 @@ export default function SiteNav({ enabled }: { enabled: Record<string, boolean> 
       </Link>
       <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">{visible.map(({ id, label }) => <Link key={id} href={`/#${id}`} onClick={(event) => handleNavClick(id, event)} className={cn("text-[11px] font-extrabold uppercase tracking-[.15em] transition-colors hover:text-[var(--blue-light)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--blue)]", active === id ? "text-[var(--blue-light)]" : "text-white/68")} aria-current={active === id ? "location" : undefined}>{label}</Link>)}</nav>
       <div className="flex items-center gap-2.5">
-        <MusicToggle />
         <DialogRoot open={open} onOpenChange={setOpen}>
           <DialogTrigger className="grid size-11 place-items-center border border-white/25 bg-white/5 text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--blue)] lg:hidden" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-navigation-drawer"><Menu aria-hidden="true" size={21} /></DialogTrigger>
           <DialogContent id="mobile-navigation-drawer" title="Navigation" description="Move through MUNAIR’27." variant="drawer">
