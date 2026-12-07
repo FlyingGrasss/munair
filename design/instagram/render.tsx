@@ -5,7 +5,7 @@ import { type CommitteeDesign } from "./data";
 const SANS = "DM Sans";
 const LOGO_RATIO = 880 / 385;
 
-export type Tone = "blue" | "natural";
+export type Tone = "blue" | "natural" | "commons-blue";
 
 type SlideProps = {
   design: CommitteeDesign;
@@ -32,7 +32,13 @@ function ImageLayer({
   position,
   tone = "blue",
 }: SlideProps & { overlay: number; position: string }) {
-  const image = tone === "blue" ? design.image : design.commonsImage ?? design.image;
+  const image =
+    tone === "blue"
+      ? design.image
+      : tone === "commons-blue"
+        ? design.commonsBlueImage ?? design.commonsImage ?? design.image
+        : design.commonsImage ?? design.image;
+  const isBlueTone = tone === "blue" || tone === "commons-blue";
 
   return (
     <>
@@ -59,8 +65,8 @@ function ImageLayer({
           width: 1080,
           height: 1350,
           display: "flex",
-          backgroundColor: tone === "blue" ? "#0e459a" : "#041426",
-          opacity: tone === "blue" ? 0.42 : 0.1,
+          backgroundColor: isBlueTone ? "#0e459a" : "#041426",
+          opacity: isBlueTone ? 0.2 : 0.1,
         }}
       />
       <div

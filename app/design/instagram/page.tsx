@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 
 const TONES = [
   { id: "blue", label: "Blue · original images" },
+  { id: "commons-blue", label: "Blue · Wikimedia images" },
   { id: "natural", label: "Natural · Wikimedia images" },
 ] as const;
 
@@ -22,7 +23,7 @@ function SlideFigure({
   slug: string;
   name: string;
   slide: number;
-  tone?: "blue" | "natural";
+  tone?: "blue" | "natural" | "commons-blue";
 }) {
   const src = `/api/design/instagram/${slug}/${slide}${tone ? `?tone=${tone}` : ""}`;
 

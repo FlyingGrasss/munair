@@ -28,7 +28,13 @@ export async function GET(
   const variant = Number.isInteger(requestedVariant)
     ? Math.min(STAY_TUNED_VARIANTS, Math.max(1, requestedVariant))
     : 1;
-  const tone = searchParams.get("tone") === "natural" ? "natural" : "blue";
+  const requestedTone = searchParams.get("tone");
+  const tone =
+    requestedTone === "natural"
+      ? "natural"
+      : requestedTone === "commons-blue"
+        ? "commons-blue"
+        : "blue";
   const headers = { "Cache-Control": "no-store" };
 
   if (slug === STAY_TUNED.slug) {
