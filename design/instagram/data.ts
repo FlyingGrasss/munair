@@ -33,6 +33,7 @@ export type CommitteeDesign = {
   agenda: string[];
   agendaDetails: string[];
   accent: string;
+  imagePosition?: string;
 };
 
 export const COMMITTEE_DESIGNS: Record<string, CommitteeDesign> = {
@@ -142,8 +143,8 @@ export const COMMITTEE_DESIGNS: Record<string, CommitteeDesign> = {
     order: "02",
     abbr: "UN WOMEN",
     name: "UN Women",
-    kicker: "General Assembly · Gender Equality",
-    image: "/design/instagram/stay-bg-v3-1.jpg",
+    kicker: "Gender Equality",
+    image: "/design/instagram/un-women.jpg",
     coverTitleSize: 166,
     coverSubtitle: "GENDER EQUALITY & WOMEN'S RIGHTS",
     titleLines: ["UN WOMEN"],
@@ -167,8 +168,8 @@ export const COMMITTEE_DESIGNS: Record<string, CommitteeDesign> = {
     order: "03",
     abbr: "UNESCO",
     name: "UNESCO",
-    kicker: "General Assembly · Education, Science & Culture",
-    image: "/design/instagram/stay-bg-v2-1.jpg",
+    kicker: "Education, Science & Culture",
+    image: "/design/instagram/unesco.jpg",
     coverTitleSize: 184,
     coverSubtitle: "EDUCATION, SCIENCE & CULTURE",
     titleLines: ["UNESCO"],
@@ -193,7 +194,8 @@ export const COMMITTEE_DESIGNS: Record<string, CommitteeDesign> = {
     abbr: "SAN REMO",
     name: "San Remo Conference",
     kicker: "Historical Committee · 1920",
-    image: "/design/instagram/stay-bg-v1-1.jpg",
+    image: "/design/instagram/san-remo-conference.jpg",
+    imagePosition: "center 70%",
     coverTitleSize: 150,
     coverSubtitle: "A HISTORICAL COMMITTEE · 1920",
     titleLines: ["SAN REMO", "CONFERENCE"],

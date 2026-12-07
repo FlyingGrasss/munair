@@ -92,6 +92,7 @@ function Frame({
         backgroundColor: "#03080f",
         color: "#f4f8fb",
         fontFamily: SANS,
+        textShadow: "0 2px 14px rgba(0,0,0,0.45)",
       }}
     >
       <ImageLayer design={design} assetBaseUrl={assetBaseUrl} overlay={overlay} position={position} />
@@ -118,13 +119,13 @@ function Frame({
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <div style={{ display: "flex", width: 8, height: 8, backgroundColor: design.accent }} />
-            <span style={{ fontSize: 15, fontWeight: 700, letterSpacing: 3, textTransform: "uppercase" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14, maxWidth: 720 }}>
+            <div style={{ display: "flex", width: 12, height: 12, flexShrink: 0, backgroundColor: design.accent }} />
+            <span style={{ fontSize: 26, fontWeight: 700, lineHeight: 1.25, letterSpacing: 2.2, textTransform: "uppercase" }}>
               {label}
             </span>
           </div>
-          <Logo assetBaseUrl={assetBaseUrl} height={34} />
+          <Logo assetBaseUrl={assetBaseUrl} height={56} />
         </div>
 
         {children}
@@ -134,14 +135,14 @@ function Frame({
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            paddingTop: 18,
+            paddingTop: 20,
             borderTop: "1px solid rgba(255,255,255,0.22)",
           }}
         >
-          <span style={{ fontSize: 15, fontWeight: 500, letterSpacing: 1.4, color: "rgba(244,248,251,0.64)" }}>
+          <span style={{ fontSize: 26, fontWeight: 500, letterSpacing: 0.6, color: "rgba(244,248,251,0.82)" }}>
             modelunair.com · @modelunair
           </span>
-          <span style={{ fontSize: 15, fontWeight: 500, letterSpacing: 1.4, color: "rgba(244,248,251,0.64)" }}>
+          <span style={{ fontSize: 26, fontWeight: 500, letterSpacing: 0.6, color: "rgba(244,248,251,0.82)" }}>
             5–6–7 MARCH 2027 · İZMİR
           </span>
         </div>
@@ -188,19 +189,19 @@ function Title({ design }: { design: CommitteeDesign }) {
 
 function CommitteePost({ design, assetBaseUrl }: SlideProps) {
   return (
-    <Frame design={design} assetBaseUrl={assetBaseUrl} label={design.kicker} overlay={0.24}>
+    <Frame design={design} assetBaseUrl={assetBaseUrl} label={design.kicker} overlay={0.24} position={design.imagePosition ?? "center"}>
       <div style={{ display: "flex", flex: 1, flexDirection: "column", paddingTop: 28 }}>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <Title design={design} />
           <span
             style={{
-              marginTop: 18,
-              maxWidth: 760,
-              fontSize: 21,
+              marginTop: 22,
+              maxWidth: 820,
+              fontSize: 34,
               fontWeight: 500,
-              lineHeight: 1.4,
-              letterSpacing: 2.2,
-              color: "rgba(244,248,251,0.72)",
+              lineHeight: 1.35,
+              letterSpacing: 1.8,
+              color: "rgba(244,248,251,0.82)",
               textTransform: "uppercase",
             }}
           >
@@ -213,9 +214,9 @@ function CommitteePost({ design, assetBaseUrl }: SlideProps) {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <span
             style={{
-              fontSize: 15,
+              fontSize: 26,
               fontWeight: 700,
-              letterSpacing: 3.4,
+              letterSpacing: 2.6,
               color: design.accent,
               textTransform: "uppercase",
             }}
@@ -227,54 +228,49 @@ function CommitteePost({ design, assetBaseUrl }: SlideProps) {
               key={item}
               style={{
                 display: "flex",
-                gap: 18,
+                gap: 20,
                 borderTop: "1px solid rgba(255,255,255,0.26)",
-                padding: "14px 0",
+                padding: "18px 0",
               }}
             >
               <span
                 style={{
-                  width: 34,
+                  width: 46,
                   flexShrink: 0,
-                  fontSize: 15,
+                  fontSize: 26,
                   fontWeight: 700,
                   letterSpacing: 1,
                   color: design.accent,
-                  paddingTop: 5,
+                  paddingTop: 6,
                 }}
               >
                 0{index + 1}
               </span>
-              <span style={{ fontSize: 26, fontWeight: 700, lineHeight: 1.18, letterSpacing: -0.3 }}>
+              <span style={{ fontSize: 36, fontWeight: 700, lineHeight: 1.16, letterSpacing: -0.3 }}>
                 {item}
               </span>
             </div>
           ))}
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24, marginTop: 18 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div style={{ display: "flex", width: 36, height: 1, backgroundColor: design.accent }} />
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24, marginTop: 22 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <div style={{ display: "flex", width: 48, height: 1, flexShrink: 0, backgroundColor: design.accent }} />
             <span
               style={{
-                fontSize: 15,
+                fontSize: 24,
                 fontWeight: 700,
-                letterSpacing: 3,
-                color: "rgba(244,248,251,0.72)",
+                letterSpacing: 2.2,
+                color: "rgba(244,248,251,0.82)",
                 textTransform: "uppercase",
               }}
             >
               {design.motto}
             </span>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <span style={{ fontSize: 14, fontWeight: 700, letterSpacing: 2.4, color: design.accent }}>
-              {design.abbr}
-            </span>
-            <span style={{ fontSize: 12, fontWeight: 500, letterSpacing: 2.2, color: "rgba(244,248,251,0.55)" }}>
-              COMMITTEE SERIES
-            </span>
-          </div>
+          <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: 2.2, color: design.accent }}>
+            {design.abbr}
+          </span>
         </div>
       </div>
     </Frame>
