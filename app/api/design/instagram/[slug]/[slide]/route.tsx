@@ -34,9 +34,10 @@ export async function GET(
       ? "natural"
       : requestedTone === "commons-blue"
         ? "commons-blue"
-        : requestedTone === "mid"
-          ? "mid"
-          : "blue";
+        : requestedTone === "blue"
+          ? "blue"
+          : "mid";
+  const format = searchParams.get("format") === "split" ? "split" : "single";
   const headers = { "Cache-Control": "no-store" };
 
   if (slug === STAY_TUNED.slug) {
@@ -52,12 +53,13 @@ export async function GET(
   }
 
   const design = getCommitteeDesign(slug);
+  const maxSlide = format === "split" ? (design?.contextTitle ? 3 : 2) : SLIDES_PER_COMMITTEE;
 
-  if (!design || !Number.isInteger(slide) || slide < 1 || slide > SLIDES_PER_COMMITTEE) {
+  if (!design || !Number.isInteger(slide) || slide < 1 || slide > maxSlide) {
     return new Response("Design not found", { status: 404 });
   }
 
-  return new ImageResponse(<CommitteeSlide design={design} slide={slide} assetBaseUrl={assetBaseUrl} tone={tone} />, {
+  return new ImageResponse(<CommitteeSlide design={design} slide={slide} assetBaseUrl={assetBaseUrl} tone={tone} format={format} />, {
     ...INSTAGRAM_SIZE,
     fonts,
     headers,

@@ -8,6 +8,16 @@
 - **DISEC, UN Ocean, Age of Discovery:** Existing MUNAIR project assets; replace before reuse in another brand.
 - **Stay-tuned backgrounds, emblem:** MUNAIR project assets.
 
+## New committee set
+
+- **ITU:** ITU Telecom World 2016 press conference, Wikimedia Commons, CC BY 2.0.
+- **IATA:** Zurich Airport Swiss airplane, Wikimedia Commons, CC BY-SA 4.0.
+- **TUA:** Aircraft of Turkish Airlines, Wikimedia Commons, CC BY-SA 4.0.
+- **ICAO:** Radar IATA ZAG ICAO LDZA, Wikimedia Commons, CC BY-SA 3.0.
+- **G20:** G20 South Africa leaders photo, Wikimedia Commons, CC BY 4.0.
+- **COURT:** Peace Palace / International Court of Justice front gate, Wikimedia Commons, CC BY-SA 4.0.
+- **TBMM:** Grand National Assembly of Turkey, Wikimedia Commons, public domain.
+
 ## Wikimedia / natural set
 
 - **DISEC:** United Nations General Assembly Hall (2), Wikimedia Commons, CC BY-SA 3.0.

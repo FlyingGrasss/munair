@@ -229,46 +229,43 @@ function CommitteePost({ design, assetBaseUrl, tone = "blue" }: SlideProps) {
 
         <div style={{ display: "flex", flex: 1, minHeight: 28 }} />
 
-        <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", flexDirection: "column", maxWidth: 920 }}>
           <span
             style={{
-              fontSize: 26,
+              fontSize: 22,
               fontWeight: 700,
-              letterSpacing: 2.6,
+              letterSpacing: 2.4,
               color: design.accent,
               textTransform: "uppercase",
             }}
           >
             AGENDA
           </span>
-          {design.agenda.map((item, index) => (
-            <div
-              key={item}
+          <div
+            style={{
+              display: "flex",
+              gap: 16,
+              borderTop: "1px solid rgba(255,255,255,0.26)",
+              padding: "12px 0",
+            }}
+          >
+            <span
               style={{
-                display: "flex",
-                gap: 20,
-                borderTop: "1px solid rgba(255,255,255,0.26)",
-                padding: "18px 0",
+                width: 34,
+                flexShrink: 0,
+                fontSize: 20,
+                fontWeight: 700,
+                letterSpacing: 1,
+                color: design.accent,
+                paddingTop: 4,
               }}
             >
-              <span
-                style={{
-                  width: 46,
-                  flexShrink: 0,
-                  fontSize: 26,
-                  fontWeight: 700,
-                  letterSpacing: 1,
-                  color: design.accent,
-                  paddingTop: 6,
-                }}
-              >
-                0{index + 1}
-              </span>
-              <span style={{ fontSize: 36, fontWeight: 700, lineHeight: 1.16, letterSpacing: -0.3 }}>
-                {item}
-              </span>
-            </div>
-          ))}
+              01
+            </span>
+            <span style={{ fontSize: 28, fontWeight: 700, lineHeight: 1.18, letterSpacing: -0.3 }}>
+              {design.agenda[0]}
+            </span>
+          </div>
         </div>
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24, marginTop: 22 }}>
@@ -295,6 +292,146 @@ function CommitteePost({ design, assetBaseUrl, tone = "blue" }: SlideProps) {
   );
 }
 
-export function CommitteeSlide({ design, assetBaseUrl, tone = "blue" }: SlideProps & { slide: number }) {
+function Cover({ design, assetBaseUrl, tone = "blue" }: SlideProps) {
+  return (
+    <Frame design={design} assetBaseUrl={assetBaseUrl} label={design.kicker} overlay={0.24} position={design.imagePosition ?? "center"} tone={tone}>
+      <div style={{ display: "flex", flex: 1, flexDirection: "column", justifyContent: "space-between", paddingTop: 28 }}>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <Title design={design} />
+          <span
+            style={{
+              marginTop: 22,
+              maxWidth: 820,
+              fontSize: 34,
+              fontWeight: 500,
+              lineHeight: 1.35,
+              letterSpacing: 1.8,
+              color: "rgba(244,248,251,0.82)",
+              textTransform: "uppercase",
+            }}
+          >
+            {design.coverSubtitle}
+          </span>
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 24 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <div style={{ display: "flex", width: 48, height: 1, flexShrink: 0, backgroundColor: design.accent }} />
+            <span
+              style={{
+                fontSize: 24,
+                fontWeight: 700,
+                letterSpacing: 2.2,
+                color: "rgba(244,248,251,0.82)",
+                textTransform: "uppercase",
+              }}
+            >
+              {design.motto}
+            </span>
+          </div>
+          <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: 2.2, color: design.accent }}>
+            {design.abbr}
+          </span>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+function Agenda({ design, assetBaseUrl, tone = "blue" }: SlideProps) {
+  return (
+    <Frame design={design} assetBaseUrl={assetBaseUrl} label="AGENDA" overlay={0.24} position={design.imagePosition ?? "center"} tone={tone}>
+      <div style={{ display: "flex", flex: 1, flexDirection: "column", justifyContent: "center", paddingTop: 24 }}>
+        <span
+          style={{
+            fontSize: 26,
+            fontWeight: 700,
+            letterSpacing: 2.6,
+            color: design.accent,
+            textTransform: "uppercase",
+          }}
+        >
+          {design.slideTwoKicker}
+        </span>
+
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            marginTop: 20,
+            fontSize: 94,
+            fontWeight: 700,
+            lineHeight: 0.9,
+            letterSpacing: -4,
+            textTransform: "uppercase",
+          }}
+        >
+          {design.slideTwoTitle.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column", marginTop: 48, borderTop: "1px solid rgba(255,255,255,0.26)" }}>
+          <div style={{ display: "flex", gap: 22, padding: "26px 0" }}>
+            <span style={{ width: 44, flexShrink: 0, fontSize: 24, fontWeight: 700, color: design.accent, paddingTop: 6 }}>
+              01
+            </span>
+            <div style={{ display: "flex", flex: 1, flexDirection: "column" }}>
+              <span style={{ fontSize: 40, fontWeight: 700, lineHeight: 1.18 }}>{design.agenda[0]}</span>
+              <span style={{ marginTop: 12, maxWidth: 820, fontSize: 26, lineHeight: 1.45, color: "rgba(244,248,251,0.7)" }}>
+                {design.agendaDetails[0]}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 34 }}>
+          <div style={{ display: "flex", width: 48, height: 1, backgroundColor: design.accent }} />
+          <span style={{ fontSize: 24, fontWeight: 700, letterSpacing: 2.2, color: "rgba(244,248,251,0.82)", textTransform: "uppercase" }}>
+            {design.motto}
+          </span>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+function Context({ design, assetBaseUrl, tone = "blue" }: SlideProps) {
+  return (
+    <Frame design={design} assetBaseUrl={assetBaseUrl} label="CONTEXT" overlay={0.24} position={design.imagePosition ?? "center"} tone={tone}>
+      <div style={{ display: "flex", flex: 1, flexDirection: "column", justifyContent: "center", paddingTop: 24 }}>
+        <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: 2.6, color: design.accent, textTransform: "uppercase" }}>
+          {design.contextTitle}
+        </span>
+        <div style={{ display: "flex", flexDirection: "column", marginTop: 20, fontSize: 108, fontWeight: 700, lineHeight: 0.9, letterSpacing: -4 }}>
+          <span>{design.contextDate}</span>
+        </div>
+        <p style={{ maxWidth: 820, margin: "40px 0 0", fontSize: 34, lineHeight: 1.5, color: "rgba(244,248,251,0.78)" }}>
+          {design.contextText}
+        </p>
+        <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 42 }}>
+          <div style={{ display: "flex", width: 48, height: 1, backgroundColor: design.accent }} />
+          <span style={{ fontSize: 24, fontWeight: 700, letterSpacing: 2.2, color: "rgba(244,248,251,0.82)", textTransform: "uppercase" }}>
+            {design.motto}
+          </span>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+export function CommitteeSlide({
+  design,
+  assetBaseUrl,
+  tone = "mid",
+  format = "single",
+  slide,
+}: SlideProps & { slide: number; format?: "single" | "split" }) {
+  if (format === "split") {
+    if (slide === 1) return <Cover design={design} assetBaseUrl={assetBaseUrl} tone={tone} />;
+    if (slide === 2 && design.contextTitle) return <Context design={design} assetBaseUrl={assetBaseUrl} tone={tone} />;
+    return <Agenda design={design} assetBaseUrl={assetBaseUrl} tone={tone} />;
+  }
+
   return <CommitteePost design={design} assetBaseUrl={assetBaseUrl} tone={tone} />;
 }
