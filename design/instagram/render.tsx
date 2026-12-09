@@ -136,11 +136,16 @@ function Frame({
           padding: "50px 64px 42px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 14, maxWidth: 720 }}>
-            <div style={{ display: "flex", width: 12, height: 12, flexShrink: 0, backgroundColor: design.accent }} />
-            <span style={{ fontSize: 26, fontWeight: 700, lineHeight: 1.25, letterSpacing: 2.2, textTransform: "uppercase" }}>
+        <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 20 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 7, maxWidth: 760 }}>
+            <span style={{ fontSize: 18, fontWeight: 700, letterSpacing: 2.2, color: design.accent, textTransform: "uppercase" }}>
               {label}
+            </span>
+            <span style={{ fontSize: 23, fontWeight: 700, lineHeight: 1.2, letterSpacing: 0.2, textTransform: "uppercase" }}>
+              {design.abbr} = {design.expansion}
+            </span>
+            <span style={{ fontSize: 19, lineHeight: 1.35, color: "rgba(244,248,251,0.68)" }}>
+              {design.purpose}
             </span>
           </div>
           <Logo assetBaseUrl={assetBaseUrl} height={56} />
@@ -244,24 +249,10 @@ function CommitteePost({ design, assetBaseUrl, tone = "blue" }: SlideProps) {
           <div
             style={{
               display: "flex",
-              gap: 16,
               borderTop: "1px solid rgba(255,255,255,0.26)",
               padding: "12px 0",
             }}
           >
-            <span
-              style={{
-                width: 34,
-                flexShrink: 0,
-                fontSize: 20,
-                fontWeight: 700,
-                letterSpacing: 1,
-                color: design.accent,
-                paddingTop: 4,
-              }}
-            >
-              01
-            </span>
             <span style={{ fontSize: 28, fontWeight: 700, lineHeight: 1.18, letterSpacing: -0.3 }}>
               {design.agenda[0]}
             </span>
@@ -372,10 +363,7 @@ function Agenda({ design, assetBaseUrl, tone = "blue" }: SlideProps) {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", marginTop: 48, borderTop: "1px solid rgba(255,255,255,0.26)" }}>
-          <div style={{ display: "flex", gap: 22, padding: "26px 0" }}>
-            <span style={{ width: 44, flexShrink: 0, fontSize: 24, fontWeight: 700, color: design.accent, paddingTop: 6 }}>
-              01
-            </span>
+          <div style={{ display: "flex", padding: "26px 0" }}>
             <div style={{ display: "flex", flex: 1, flexDirection: "column" }}>
               <span style={{ fontSize: 40, fontWeight: 700, lineHeight: 1.18 }}>{design.agenda[0]}</span>
               <span style={{ marginTop: 12, maxWidth: 820, fontSize: 26, lineHeight: 1.45, color: "rgba(244,248,251,0.7)" }}>
