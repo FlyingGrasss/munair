@@ -34,7 +34,9 @@ export async function GET(
       ? "natural"
       : requestedTone === "commons-blue"
         ? "commons-blue"
-        : "blue";
+        : requestedTone === "mid"
+          ? "mid"
+          : "blue";
   const headers = { "Cache-Control": "no-store" };
 
   if (slug === STAY_TUNED.slug) {

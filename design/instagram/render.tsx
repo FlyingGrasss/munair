@@ -5,7 +5,7 @@ import { type CommitteeDesign } from "./data";
 const SANS = "DM Sans";
 const LOGO_RATIO = 880 / 385;
 
-export type Tone = "blue" | "natural" | "commons-blue";
+export type Tone = "blue" | "natural" | "commons-blue" | "mid";
 
 type SlideProps = {
   design: CommitteeDesign;
@@ -32,6 +32,7 @@ function ImageLayer({
   position,
   tone = "blue",
 }: SlideProps & { overlay: number; position: string }) {
+  const isMid = tone === "mid";
   const image =
     tone === "blue"
       ? design.image
@@ -39,24 +40,28 @@ function ImageLayer({
         ? design.commonsBlueImage ?? design.commonsImage ?? design.image
         : design.commonsImage ?? design.image;
   const isBlueTone = tone === "blue" || tone === "commons-blue";
+  const imageStyle = {
+    position: "absolute" as const,
+    top: 0,
+    left: 0,
+    width: 1080,
+    height: 1350,
+    objectFit: "cover" as const,
+    objectPosition: position,
+  };
 
   return (
     <>
-      <img
-        src={`${assetBaseUrl}${image}`}
-        alt=""
-        width={1080}
-        height={1350}
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          width: 1080,
-          height: 1350,
-          objectFit: "cover",
-          objectPosition: position,
-        }}
-      />
+      <img src={`${assetBaseUrl}${image}`} alt="" width={1080} height={1350} style={imageStyle} />
+      {isMid && design.commonsBlueImage ? (
+        <img
+          src={`${assetBaseUrl}${design.commonsBlueImage}`}
+          alt=""
+          width={1080}
+          height={1350}
+          style={{ ...imageStyle, opacity: 0.5 }}
+        />
+      ) : null}
       <div
         style={{
           position: "absolute",
