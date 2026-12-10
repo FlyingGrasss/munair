@@ -413,8 +413,6 @@ function TriptychPanel({ design, assetBaseUrl, slide }: SlideProps & { slide: nu
   const height = 1350;
   const totalWidth = width * 3;
   const offset = -(slide - 1) * width;
-  const groups = ["T", "B", "MM"];
-
   return (
     <div
       style={{
@@ -469,35 +467,37 @@ function TriptychPanel({ design, assetBaseUrl, slide }: SlideProps & { slide: nu
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "space-between",
-            padding: "64px 0 58px",
+            padding: "56px 0 48px",
           }}
         >
-          <div
+          <span style={{ fontSize: 26, fontWeight: 700, letterSpacing: 8, color: "rgba(244,248,251,0.62)", textTransform: "uppercase" }}>
+            MUNAIR'27 · COMMITTEE SERIES
+          </span>
+
+          <span
             style={{
               display: "flex",
-              width: "100%",
-              alignItems: "center",
-              justifyContent: "space-between",
-              padding: "0 80px",
-              fontSize: 620,
-              fontWeight: 700,
-              lineHeight: 0.8,
-              letterSpacing: -8,
+              fontFamily: "DM Serif Display",
+              fontSize: 760,
+              fontWeight: 400,
+              lineHeight: 0.82,
+              letterSpacing: 10,
+              color: "#e8f2fb",
               textTransform: "uppercase",
             }}
           >
-            {groups.map((group) => (
-              <span key={group} style={{ display: "flex", flex: 1, justifyContent: "center" }}>
-                {group}
-              </span>
-            ))}
-          </div>
+            TBMM
+          </span>
 
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 20 }}>
-            <span style={{ fontSize: 54, fontWeight: 700, letterSpacing: 14, textTransform: "uppercase" }}>
-              {design.contextDate} · {design.contextTitle}
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
+            <div style={{ display: "flex", width: 920, height: 1, backgroundColor: "rgba(244,248,251,0.35)" }} />
+            <span style={{ fontSize: 74, fontWeight: 700, letterSpacing: 10 }}>
+              {design.contextDate}
             </span>
-            <img src={`${assetBaseUrl}/munair_logo_mark.png`} alt="" width={274} height={120} style={{ height: 120, width: 274 }} />
+            <span style={{ fontSize: 30, fontWeight: 700, letterSpacing: 8, color: "rgba(244,248,251,0.7)", textTransform: "uppercase" }}>
+              {design.contextTitle}
+            </span>
+            <img src={`${assetBaseUrl}/munair_logo_mark.png`} alt="" width={240} height={105} style={{ marginTop: 6, height: 105, width: 240 }} />
           </div>
         </div>
       </div>
