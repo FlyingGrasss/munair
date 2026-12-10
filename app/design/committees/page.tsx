@@ -18,10 +18,10 @@ function SlideCard({
   slug: string;
   name: string;
   slide: number;
-  format: "single" | "split" | "triptych";
+  format: "split" | "triptych";
   label: string;
 }) {
-  const query = format === "split" ? "?format=split" : format === "triptych" ? "?format=triptych" : "";
+  const query = format === "split" ? "?format=split" : "?format=triptych";
   const src = `/api/design/instagram/${slug}/${slide}${query}`;
 
   return (
@@ -55,30 +55,15 @@ export default function CommitteeDesignsPage() {
           Committee posts.
         </h1>
         <p className="mt-5 max-w-xl text-sm leading-7 text-[var(--muted)]">
-          Mid tone only. Every committee has a one-image post and a cover + agenda split. TBMM has a third context slide.
+          Mid tone only. Every committee is a multiple-image set: cover + agenda, and TBMM is a 3-panel triptych.
         </p>
       </div>
 
-      <section className="mt-14" aria-labelledby="single-title">
+      <section className="mt-14" aria-labelledby="split-title">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-5">
           <div>
-            <p className="eyebrow text-[var(--blue)]">Version 01</p>
-            <h2 id="single-title" className="mt-1 font-display text-4xl tracking-[-.02em]">Single image</h2>
-          </div>
-          <p className="text-xs font-bold uppercase tracking-[.14em] text-[var(--muted)]">1 image per committee</p>
-        </div>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {DESIGN_LIST.map((design) => (
-            <SlideCard key={design.slug} slug={design.slug} name={design.name} slide={1} format="single" label={`${design.order} · ${design.name}`} />
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-20" aria-labelledby="split-title">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-5">
-          <div>
-            <p className="eyebrow text-[var(--blue)]">Version 02</p>
-            <h2 id="split-title" className="mt-1 font-display text-4xl tracking-[-.02em]">Cover + agenda</h2>
+            <p className="eyebrow text-[var(--blue)]">Committee series</p>
+            <h2 id="split-title" className="mt-1 font-display text-4xl tracking-[-.02em]">Multiple image posts</h2>
           </div>
           <p className="text-xs font-bold uppercase tracking-[.14em] text-[var(--muted)]">2 images per committee · TBMM 3</p>
         </div>
