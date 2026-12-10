@@ -142,7 +142,7 @@ function Frame({
               {label}
             </span>
             <span style={{ fontSize: 23, fontWeight: 700, lineHeight: 1.2, letterSpacing: 0.2, textTransform: "uppercase" }}>
-              {design.abbr} = {design.expansion}
+              {design.expansion}
             </span>
             <span style={{ fontSize: 19, lineHeight: 1.35, color: "rgba(244,248,251,0.68)" }}>
               {design.purpose}
