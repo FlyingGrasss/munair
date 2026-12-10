@@ -18,10 +18,10 @@ function SlideCard({
   slug: string;
   name: string;
   slide: number;
-  format: "single" | "split";
+  format: "single" | "split" | "triptych";
   label: string;
 }) {
-  const query = format === "split" ? `?format=split` : "";
+  const query = format === "split" ? "?format=split" : format === "triptych" ? "?format=triptych" : "";
   const src = `/api/design/instagram/${slug}/${slide}${query}`;
 
   return (
@@ -85,19 +85,41 @@ export default function CommitteeDesignsPage() {
 
         <div className="mt-8 space-y-12">
           {DESIGN_LIST.map((design) => {
-            const isTbmm = Boolean(design.contextTitle);
+            const isTriptych = Boolean(design.triptych);
             return (
               <div key={design.slug}>
-                <h3 className="font-display text-2xl tracking-[-.01em]">{design.order} · {design.name}</h3>
+                <h3 className="font-display text-2xl tracking-[-.01em]">
+                  {design.order} · {design.name}{isTriptych ? " · Triptych" : ""}
+                </h3>
+                {isTriptych ? (
+                  <div className="mt-4 overflow-hidden border border-[var(--border)]">
+                    <div className="grid grid-cols-3 gap-0">
+                      {[1, 2, 3].map((slide) => (
+                        <img
+                          key={slide}
+                          src={`/api/design/instagram/${design.slug}/${slide}?format=triptych`}
+                          alt={`${design.name} triptych panel ${slide}`}
+                          width={INSTAGRAM_SIZE.width}
+                          height={INSTAGRAM_SIZE.height}
+                          loading="lazy"
+                          className="block h-auto w-full"
+                        />
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
                 <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  <SlideCard slug={design.slug} name={design.name} slide={1} format="split" label="Cover" />
-                  {isTbmm ? (
+                  {isTriptych ? (
                     <>
-                      <SlideCard slug={design.slug} name={design.name} slide={2} format="split" label="Context · 16th term" />
-                      <SlideCard slug={design.slug} name={design.name} slide={3} format="split" label="Agenda" />
+                      <SlideCard slug={design.slug} name={design.name} slide={1} format="triptych" label="Triptych · Left" />
+                      <SlideCard slug={design.slug} name={design.name} slide={2} format="triptych" label="Triptych · Center" />
+                      <SlideCard slug={design.slug} name={design.name} slide={3} format="triptych" label="Triptych · Right" />
                     </>
                   ) : (
-                    <SlideCard slug={design.slug} name={design.name} slide={2} format="split" label="Agenda" />
+                    <>
+                      <SlideCard slug={design.slug} name={design.name} slide={1} format="split" label="Cover" />
+                      <SlideCard slug={design.slug} name={design.name} slide={2} format="split" label="Agenda" />
+                    </>
                   )}
                 </div>
               </div>

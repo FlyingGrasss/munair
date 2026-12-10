@@ -37,7 +37,8 @@ export async function GET(
         : requestedTone === "blue"
           ? "blue"
           : "mid";
-  const format = searchParams.get("format") === "split" ? "split" : "single";
+  const requestedFormat = searchParams.get("format");
+  const format = requestedFormat === "split" ? "split" : requestedFormat === "triptych" ? "triptych" : "single";
   const headers = { "Cache-Control": "no-store" };
 
   if (slug === STAY_TUNED.slug) {
@@ -53,7 +54,16 @@ export async function GET(
   }
 
   const design = getCommitteeDesign(slug);
-  const maxSlide = format === "split" ? (design?.contextTitle ? 3 : 2) : SLIDES_PER_COMMITTEE;
+  const maxSlide =
+    format === "triptych"
+      ? design?.triptych
+        ? 3
+        : 1
+      : format === "split"
+        ? design?.contextTitle
+          ? 3
+          : 2
+        : SLIDES_PER_COMMITTEE;
 
   if (!design || !Number.isInteger(slide) || slide < 1 || slide > maxSlide) {
     return new Response("Design not found", { status: 404 });

@@ -408,13 +408,114 @@ function Context({ design, assetBaseUrl, tone = "blue" }: SlideProps) {
   );
 }
 
+function TriptychPanel({ design, assetBaseUrl, slide }: SlideProps & { slide: number }) {
+  const width = 1080;
+  const height = 1350;
+  const totalWidth = width * 3;
+  const offset = -(slide - 1) * width;
+  const groups = ["T", "B", "MM"];
+
+  return (
+    <div
+      style={{
+        width,
+        height,
+        display: "flex",
+        position: "relative",
+        overflow: "hidden",
+        backgroundColor: "#03080f",
+        color: "#f4f8fb",
+        fontFamily: SANS,
+        textShadow: "0 2px 14px rgba(0,0,0,0.45)",
+      }}
+    >
+      <div style={{ position: "absolute", top: 0, left: offset, width: totalWidth, height, display: "flex" }}>
+        <img
+          src={`${assetBaseUrl}${design.commonsImage ?? design.image}`}
+          alt=""
+          width={totalWidth}
+          height={height}
+          style={{ position: "absolute", top: 0, left: 0, width: totalWidth, height, objectFit: "cover", objectPosition: design.imagePosition ?? "center" }}
+        />
+        {design.commonsBlueImage ? (
+          <img
+            src={`${assetBaseUrl}${design.commonsBlueImage}`}
+            alt=""
+            width={totalWidth}
+            height={height}
+            style={{ position: "absolute", top: 0, left: 0, width: totalWidth, height, objectFit: "cover", objectPosition: design.imagePosition ?? "center", opacity: 0.5 }}
+          />
+        ) : null}
+        <div style={{ position: "absolute", top: 0, left: 0, width: totalWidth, height, display: "flex", backgroundColor: "#041426", opacity: 0.12 }} />
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: totalWidth,
+            height,
+            display: "flex",
+            backgroundImage: "linear-gradient(180deg, rgba(3,10,20,0.66) 0%, rgba(3,10,20,0.05) 38%, rgba(3,10,20,0.82) 100%)",
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            top: 0,
+            left: 0,
+            width: totalWidth,
+            height,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "space-between",
+            padding: "64px 0 58px",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              width: "100%",
+              alignItems: "center",
+              justifyContent: "space-between",
+              padding: "0 80px",
+              fontSize: 620,
+              fontWeight: 700,
+              lineHeight: 0.8,
+              letterSpacing: -8,
+              textTransform: "uppercase",
+            }}
+          >
+            {groups.map((group) => (
+              <span key={group} style={{ display: "flex", flex: 1, justifyContent: "center" }}>
+                {group}
+              </span>
+            ))}
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 20 }}>
+            <span style={{ fontSize: 54, fontWeight: 700, letterSpacing: 14, textTransform: "uppercase" }}>
+              {design.contextDate} · {design.contextTitle}
+            </span>
+            <img src={`${assetBaseUrl}/munair_logo_mark.png`} alt="" width={274} height={120} style={{ height: 120, width: 274 }} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function CommitteeSlide({
   design,
   assetBaseUrl,
   tone = "mid",
   format = "single",
   slide,
-}: SlideProps & { slide: number; format?: "single" | "split" }) {
+}: SlideProps & { slide: number; format?: "single" | "split" | "triptych" }) {
+  if (format === "triptych") {
+    return <TriptychPanel design={design} assetBaseUrl={assetBaseUrl} slide={slide} tone={tone} />;
+  }
+
   if (format === "split") {
     if (slide === 1) return <Cover design={design} assetBaseUrl={assetBaseUrl} tone={tone} />;
     if (slide === 2 && design.contextTitle) return <Context design={design} assetBaseUrl={assetBaseUrl} tone={tone} />;

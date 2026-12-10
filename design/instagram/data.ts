@@ -41,6 +41,7 @@ export type CommitteeDesign = {
   contextTitle?: string;
   contextDate?: string;
   contextText?: string;
+  triptych?: boolean;
 };
 
 export const COMMITTEE_DESIGNS: Record<string, CommitteeDesign> = {
@@ -235,6 +236,7 @@ export const COMMITTEE_DESIGNS: Record<string, CommitteeDesign> = {
     contextTitle: "THE 16TH TERM",
     contextDate: "1977–1980",
     contextText: "Coalition governments, economic crisis, and the road to 1980.",
+    triptych: true,
   },
   "house-of-the-dragons": {
     slug: "house-of-the-dragons",
