@@ -34,7 +34,7 @@ export default async function CommitteePage({ params }: { params: Promise<{ slug
     <article className="bg-[var(--charcoal)] text-white">
       <div className="site-container py-14 sm:py-24">
         <FadeIn delay={50}>
-          <Link href="/#committees" className="inline-flex items-center gap-2 text-sm font-bold text-white/65 hover:text-[var(--red)]">
+          <Link href="/committees" className="inline-flex items-center gap-2 text-sm font-bold text-white/65 hover:text-[var(--red)]">
             <ArrowLeft className="size-4" /> Committees
           </Link>
         </FadeIn>

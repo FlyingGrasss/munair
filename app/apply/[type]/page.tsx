@@ -41,7 +41,7 @@ export default async function ApplicationPage({ params, searchParams }: { params
     if (externalHref) redirect(getApplicationHref(settings, type));
   }
   return <main className="application-page"><div className="site-container application-page__shell">
-    <div className="application-page__top"><Link href="/#applications"><ArrowLeft aria-hidden="true" /> Back to applications</Link><span>{application.title}</span></div>
+    <div className="application-page__top"><Link href="/apply"><ArrowLeft aria-hidden="true" /> Back to applications</Link><span>{application.title}</span></div>
     <div className="application-page__hero">
       <div className="application-page__intro">
         <p className="eyebrow">MUNAIR&rsquo;27 / Application</p>

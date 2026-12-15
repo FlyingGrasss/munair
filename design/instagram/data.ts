@@ -284,5 +284,5 @@ export const STAY_TUNED = {
   dates: "5 – 6 – 7 MARCH 2027",
   city: "İZMİR",
   edition: "MUNAIR'27",
-  kicker: "MODEL UNITED NATIONS OF AVIATION",
+  kicker: "AIR MODEL UNITED NATIONS",
 } as const;

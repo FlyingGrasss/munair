@@ -33,8 +33,8 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
   return (
     <article className="site-container py-14 sm:py-24">
       <FadeIn delay={50}>
-        <Link href="/#team" className="inline-flex items-center gap-2 text-sm font-bold text-[var(--brown)] hover:text-[var(--red)]">
-          <ArrowLeft className="size-4" /> Secretariat
+        <Link href={item.slug === "academic-team" ? "/committees" : item.slug === "organization-team" ? "/organization" : "/exec"} className="inline-flex items-center gap-2 text-sm font-bold text-[var(--brown)] hover:text-[var(--red)]">
+          <ArrowLeft className="size-4" /> {item.slug === "academic-team" ? "Committees & Academia" : item.slug === "organization-team" ? "Organization" : "Executive Board"}
         </Link>
       </FadeIn>
       <div className="mt-12 grid gap-12 lg:grid-cols-[24rem_1fr]">

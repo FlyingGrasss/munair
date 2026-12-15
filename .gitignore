@@ -50,3 +50,7 @@ next-env.d.ts
 /design/instagram/out/
 
 .vercel
+
+# local video outputs
+/*.mp4
+/MUNAIR_poster.png

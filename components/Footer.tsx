@@ -20,7 +20,7 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
             <div><span>Location</span><Link href={MAPS_URL} target="_blank" rel="noreferrer">İzmir, Türkiye <ArrowUpRight aria-hidden="true" /></Link></div>
           </div>
         </div>
-        <div className="footer-base"><span>MUNAIR’27 · Est. 2025</span><span>Website by <Link href="https://www.instagram.com/emre.bozqurt/" target="_blank" rel="noreferrer">@emre.bozqurt</Link></span></div>
+        <div className="footer-base"><span>{conference.brandName} · Est. 2025</span><span>Website by <Link href="https://www.instagram.com/emre.bozqurt/" target="_blank" rel="noreferrer">@emre.bozqurt</Link></span></div>
       </div>
     </footer>
   );

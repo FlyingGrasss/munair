@@ -577,7 +577,7 @@ export default function AdminSettingsForm({
                       <span className="text-xs text-white/55">Use this application type Google Form or other external form instead of the on-site form.</span>
                     </span>
                   </label>
-                  <Field label="External form URL" name={`application_${application.id}_externalUrl`} type="url" value={application.externalUrl ?? ""} />
+                  <Field label="External form URL" name={`application_${application.id}_externalUrl`} type="text" value={application.externalUrl ?? ""} />
                   <div className="grid gap-4 sm:grid-cols-2">
                     <Field label="Card title" name={`application_${application.id}_title`} value={application.title} required />
                     <Field label="Form title" name={`application_${application.id}_formTitle`} value={application.formTitle} required />

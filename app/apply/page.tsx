@@ -1,9 +1,41 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import Link from "next/link";
+import { ArrowUpRight, Building2, Camera, Gavel, Landmark, UsersRound } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import PageHero from "@/components/PageHero";
+import { getApplicationHref, getExternalApplicationDestination } from "@/lib/applications/availability";
+import { getPublicContent } from "@/lib/site-settings";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Applications",
-  robots: { index: false, follow: false },
-};
+const applicationOrder: ReadonlyArray<{ id: "delegate" | "delegation" | "press" | "admin" | "chair"; title: string; icon: LucideIcon }> = [
+  { id: "delegate", title: "Delegate", icon: UsersRound },
+  { id: "delegation", title: "Delegation", icon: Building2 },
+  { id: "press", title: "Press Member", icon: Camera },
+  { id: "admin", title: "Administration Staff", icon: Landmark },
+  { id: "chair", title: "Chair Board", icon: Gavel },
+];
 
-export default function ApplyIndex() { redirect("/#applications"); }
+export async function generateMetadata(): Promise<Metadata> {
+  const { settings } = await getPublicContent();
+  return pageMetadata({ settings, title: "Applications", description: "Apply to MUNAIR'27 as a delegate, delegation, press member, administration staff, or chair board member.", path: "/apply" });
+}
+
+export default async function ApplyPage() {
+  const { settings } = await getPublicContent();
+
+  return <>
+    <PageHero index="05" eyebrow="Applications" title={<>There is a place<br />for you here.</>} description="Choose the role that fits the way you want to contribute. All applications are open." />
+    <section className="home-applications"><div className="site-container">
+      <div className="application-grid">{applicationOrder.map(({ id, title, icon: Icon }, index) => {
+        const application = settings.applications.find((item) => item.id === id);
+        if (!application) return null;
+        const content = <div className="application-card__copy"><span>{String(index + 1).padStart(2, "0")}</span><Icon aria-hidden="true" className="application-card__icon" /><div><h3>{title}</h3><p>{application.description}</p></div><ArrowUpRight aria-hidden="true" /></div>;
+        if (settings.applicationsClosed || !application.enabled) return <div key={id} className="application-card" aria-disabled="true">{content}</div>;
+        const externalHref = getExternalApplicationDestination(settings, id);
+        if (externalHref) return externalHref.startsWith("/") ? <Link key={id} href={externalHref} className="application-card">{content}</Link> : <a key={id} href={externalHref} target="_blank" rel="noreferrer" className="application-card">{content}</a>;
+        const href = getApplicationHref(settings, id);
+        return href.startsWith("/") ? <Link key={id} href={href} className="application-card">{content}</Link> : <a key={id} href={href} target="_blank" rel="noreferrer" className="application-card">{content}</a>;
+      })}</div>
+    </div></section>
+  </>;
+}
