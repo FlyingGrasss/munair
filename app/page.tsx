@@ -36,7 +36,6 @@ export default async function Home() {
           </FadeIn>
           <div className="home-hero__image">
             <Image src="/design/instagram/stay-photo-transparent.png" alt="MUNAIR globe and wings emblem" width={1118} height={313} priority />
-            <span className="home-hero__hashtag">#wingsofdiplomacy</span>
           </div>
         </div>
         <div className="home-hero__footer"><span>Havajet Aviation High School</span><span>{conference.dates}</span><span>Follow {conference.instagramHandle}</span></div>
