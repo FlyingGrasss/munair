@@ -24,13 +24,15 @@ export default async function ApplyPage() {
   const { settings } = await getPublicContent();
 
   return <>
-    <PageHero index="05" eyebrow="Applications" title={<>There is a place<br />for you here.</>} description="Choose the role that fits the way you want to contribute. All applications are open." />
+    <PageHero index="05" eyebrow="Applications" title={<>There is a place<br />for you here.</>} description="Choose the role that fits the way you want to contribute." />
     <section className="home-applications"><div className="site-container">
+      <h2 className="sr-only">Application roles</h2>
       <div className="application-grid">{applicationOrder.map(({ id, title, icon: Icon }, index) => {
         const application = settings.applications.find((item) => item.id === id);
         if (!application) return null;
-        const content = <div className="application-card__copy"><span>{String(index + 1).padStart(2, "0")}</span><Icon aria-hidden="true" className="application-card__icon" /><div><h3>{title}</h3><p>{application.description}</p></div><ArrowUpRight aria-hidden="true" /></div>;
-        if (settings.applicationsClosed || !application.enabled) return <div key={id} className="application-card" aria-disabled="true">{content}</div>;
+        const closed = settings.applicationsClosed || !application.enabled;
+        const content = <div className="application-card__copy"><span>{String(index + 1).padStart(2, "0")}</span><Icon aria-hidden="true" className="application-card__icon" /><div><h3>{title}</h3><p>{application.description}</p></div>{closed ? <span className="application-card__status">Closed</span> : <ArrowUpRight aria-hidden="true" />}</div>;
+        if (closed) return <div key={id} className="application-card application-card--closed" aria-disabled="true">{content}</div>;
         const externalHref = getExternalApplicationDestination(settings, id);
         if (externalHref) return externalHref.startsWith("/") ? <Link key={id} href={externalHref} className="application-card">{content}</Link> : <a key={id} href={externalHref} target="_blank" rel="noreferrer" className="application-card">{content}</a>;
         const href = getApplicationHref(settings, id);

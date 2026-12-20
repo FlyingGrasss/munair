@@ -18,11 +18,16 @@ const links: ReadonlyArray<{ href: string; label: string; icon: LucideIcon; matc
 ];
 
 export default function SiteNav({ enabled }: { enabled: Record<string, boolean> }) {
-  const [hidden, setHidden] = useState(false);
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  // State is keyed by pathname so it resets on navigation without a setState-in-effect.
+  const [hiddenPath, setHiddenPath] = useState<string | null>(null);
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const hidden = hiddenPath === pathname;
+  const open = openPath === pathname;
+  const setOpen = (value: boolean) => setOpenPath(value ? pathname : null);
 
   useEffect(() => {
+    const setHidden = (value: boolean) => setHiddenPath(value ? pathname : null);
     let lastY = window.scrollY;
     let ticking = false;
     const onScroll = () => {
@@ -39,11 +44,6 @@ export default function SiteNav({ enabled }: { enabled: Record<string, boolean> 
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    setOpen(false);
-    setHidden(false);
   }, [pathname]);
 
   const isActive = (link: (typeof links)[number]) => {

@@ -37,7 +37,7 @@ export default async function ExecPage() {
           <div className="exec-row__letter">
             <p className="exec-row__eyebrow">Letter from {member.role}</p>
             {paragraphs.length
-              ? <><p className="letter-opening">{opening},</p>{paragraphs.map((paragraph) => <p key={paragraph}>{formatConferenceText(paragraph, settings)}</p>)}</>
+              ? <><p className="letter-opening">{opening},</p>{paragraphs.map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{formatConferenceText(paragraph, settings)}</p>)}</>
               : <p className="exec-row__pending">This letter will be published soon.</p>}
           </div>
         </article></FadeIn>;
