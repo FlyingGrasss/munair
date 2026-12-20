@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Plus } from "lucide-react";
+import { ArrowUpRight, Download, Plus } from "lucide-react";
 import FadeIn from "@/components/FadeIn";
 import SectionLabel from "@/components/SectionLabel";
 import SessionCountdown from "@/components/SessionCountdown";
 import StructuredData from "@/components/StructuredData";
 import { formatConferenceText } from "@/config/conference";
+import { RULES_OF_PROCEDURE_FILE } from "@/config/documents";
 import { FAQS, RULES_OF_PROCEDURE } from "@/config/info-content";
 import { getPublicContent } from "@/lib/site-settings";
 
@@ -48,6 +49,9 @@ export default async function Home() {
 
     <section id="rules" className="page-section page-section--paper rules-section"><div className="site-container">
       <div className="info-top"><SectionLabel index="02">Rules of Procedure</SectionLabel><h2>How the room<br /><em>works.</em></h2><p>Every committee follows the same core parliamentary rules, adapted by the Chair to fit the pace and format of the room.</p></div>
+      <div className="rules-file">{RULES_OF_PROCEDURE_FILE
+        ? <a href={RULES_OF_PROCEDURE_FILE.url} download target="_blank" rel="noreferrer" className="hero-cta"><Download aria-hidden="true" />Download {RULES_OF_PROCEDURE_FILE.label}</a>
+        : <p>The full Rules of Procedure document will be available to download here soon.</p>}</div>
       <div className="rules-grid">{RULES_OF_PROCEDURE.map((rule, index) => <FadeIn key={rule.title} delay={index * 35}><article className="info-card"><span>{String(index + 1).padStart(2, "0")}</span><h3>{rule.title}</h3><p>{rule.body}</p></article></FadeIn>)}</div>
     </div></section>
 

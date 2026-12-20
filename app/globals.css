@@ -438,3 +438,7 @@ button, input, textarea, select { font: inherit; }
 @media (min-width: 1024px) {
   .venue-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
 }
+.rules-file { margin-top: 2rem; }
+.rules-file p { margin: 0; color: var(--muted); font-size: .9rem; font-style: italic; }
+.rules-file .hero-cta { display: inline-flex; width: fit-content; }
+.rules-file .hero-cta svg { width: 1.1rem; }
