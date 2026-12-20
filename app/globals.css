@@ -11,6 +11,10 @@
 html[data-font="current"] { --body-font: var(--font-manrope), sans-serif; --display-font: var(--font-instrument), serif; }
 html[data-font="dm"] { --body-font: var(--font-dm-sans), sans-serif; --display-font: var(--font-dm-serif), serif; }
 html[data-font="bodoni"] { --body-font: var(--font-space), sans-serif; --display-font: var(--font-bodoni), serif; }
+html[data-font="playfair"] { --body-font: var(--font-inter), sans-serif; --display-font: var(--font-playfair), serif; }
+html[data-font="cormorant"] { --body-font: var(--font-montserrat), sans-serif; --display-font: var(--font-cormorant), serif; }
+html[data-font="baskerville"] { --body-font: var(--font-source-sans), sans-serif; --display-font: var(--font-baskerville), serif; }
+html[data-font="sora"] { --body-font: var(--font-inter), sans-serif; --display-font: var(--font-sora), sans-serif; }
 @theme inline { --font-sans: var(--body-font); --font-display: var(--display-font); }
 * { box-sizing: border-box; }
 html { scroll-padding-top: var(--nav-height); }

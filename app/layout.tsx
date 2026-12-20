@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Bodoni_Moda, DM_Sans, DM_Serif_Display, Instrument_Serif, Manrope, Space_Grotesk } from "next/font/google";
+import { Bodoni_Moda, Cormorant_Garamond, DM_Sans, DM_Serif_Display, Inter, Instrument_Serif, Libre_Baskerville, Manrope, Montserrat, Playfair_Display, Sora, Source_Sans_3, Space_Grotesk } from "next/font/google";
 import Footer from "@/components/Footer";
 import FontVariant from "@/components/FontVariant";
 import SiteNav from "@/components/SiteNav";
@@ -11,41 +11,50 @@ import "./globals.css";
 
 const manrope = Manrope({
   variable: "--font-manrope",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
 const instrument = Instrument_Serif({
   variable: "--font-instrument",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: "400",
   display: "swap",
 });
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
 const dmSerif = DM_Serif_Display({
   variable: "--font-dm-serif",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   weight: "400",
   display: "swap",
 });
 
 const bodoni = Bodoni_Moda({
   variable: "--font-bodoni",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
 const space = Space_Grotesk({
   variable: "--font-space",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
+
+// Extra display/body pairs for the ?font= preview (see components/FontVariant.tsx).
+const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin", "latin-ext"], display: "swap" });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin", "latin-ext"], display: "swap" });
+const cormorant = Cormorant_Garamond({ variable: "--font-cormorant", subsets: ["latin", "latin-ext"], weight: ["500", "600", "700"], display: "swap" });
+const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin", "latin-ext"], display: "swap" });
+const baskerville = Libre_Baskerville({ variable: "--font-baskerville", subsets: ["latin", "latin-ext"], weight: ["400", "700"], display: "swap" });
+const sourceSans = Source_Sans_3({ variable: "--font-source-sans", subsets: ["latin", "latin-ext"], display: "swap" });
+const sora = Sora({ variable: "--font-sora", subsets: ["latin", "latin-ext"], display: "swap" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const { settings } = await getPublicContent();
@@ -107,7 +116,7 @@ export const viewport: Viewport = { themeColor: "#121D2F", colorScheme: "light d
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const { settings } = await getPublicContent();
   return (
-    <html lang="en" className={`${manrope.variable} ${instrument.variable} ${dmSans.variable} ${dmSerif.variable} ${bodoni.variable} ${space.variable} scroll-smooth antialiased`}>
+    <html lang="en" className={`${manrope.variable} ${instrument.variable} ${dmSans.variable} ${dmSerif.variable} ${bodoni.variable} ${space.variable} ${playfair.variable} ${inter.variable} ${cormorant.variable} ${montserrat.variable} ${baskerville.variable} ${sourceSans.variable} ${sora.variable} scroll-smooth antialiased`}>
       <body className="min-h-screen bg-[var(--paper)] text-[var(--ink)]">
         <SmoothScroll>
           <FontVariant />
