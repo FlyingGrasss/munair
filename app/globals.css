@@ -57,11 +57,6 @@ button, input, textarea, select { font: inherit; }
 .hero-cta svg, .hero-link svg { width: 1.15rem; }
 .hero-link { color: rgb(255 255 255 / .7); font-size: .72rem; font-weight: 800; text-decoration: underline; text-decoration-color: rgb(255 255 255 / .3); text-underline-offset: .35rem; }
 .hero-link:hover { color: white; text-decoration-color: white; }
-.home-hero__image { position: relative; z-index: 1; align-self: end; justify-self: end; width: min(100%, 46rem); opacity: .92; filter: drop-shadow(0 12px 30px rgb(3 4 6 / .45)); }
-.home-hero__image img { display: block; width: 100%; height: auto; }
-.home-hero__image span { display: block; margin-top: .7rem; color: rgb(255 255 255 / .78); font-size: .84rem; font-weight: 800; letter-spacing: .12em; text-align: center; }
-.home-hero__hashtag { text-transform: none; }
-.home-hero__image .home-hero__hashtag { font-size: 1.05rem; }
 .home-hero__footer { justify-content: space-between; border-top: 1px solid rgb(255 255 255 / .18); padding-top: 1rem; }
 
 @keyframes hero-wash { from { opacity: 0; transform: translate3d(3rem, -1rem, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
@@ -197,6 +192,9 @@ button, input, textarea, select { font: inherit; }
 .footer-callout p { margin: 0 0 1rem; color: var(--blue-light); font-size: .67rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
 .footer-callout h2 { margin: 0; font-family: var(--display-font); font-size: clamp(3.5rem, 12vw, 8rem); font-weight: 400; letter-spacing: -.015em; line-height: .96; }
 .footer-main { display: grid; gap: 3rem; margin-top: 4rem; }
+.footer-side { display: flex; flex-direction: column; min-width: 0; }
+.footer-logo { align-self: flex-end; width: min(100%, 27rem); margin-bottom: 2.25rem; opacity: .95; filter: drop-shadow(0 12px 30px rgb(3 4 6 / .45)); }
+.footer-logo img { display: block; width: 100%; height: auto; }
 .footer-routes { display: grid; width: 100%; max-width: 100%; gap: 1.35rem; margin-top: 0; }
 .footer-routes div { display: flex; flex-direction: column; gap: .55rem; min-width: 0; max-width: 100%; border-top: 1px solid rgb(255 255 255 / .2); padding-top: .8rem; }
 .footer-routes span { color: rgb(255 255 255 / .38); font-size: .58rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
@@ -225,9 +223,6 @@ button, input, textarea, select { font: inherit; }
   .home-hero__year { font-size: clamp(2.1rem, 9vw, 3.4rem); }
   .home-hero__intro { max-width: 20rem; margin-top: 1.8rem; font-size: .92rem; line-height: 1.62; }
   .home-hero__actions { gap: 1rem; margin-top: 1.7rem; }
-  .home-hero__image { display: block; align-self: flex-end; width: min(100%, 26rem); margin-top: 1.2rem; justify-self: auto; opacity: .95; }
-  .home-hero__image span { margin-top: .5rem; font-size: .72rem; }
-  .home-hero__image .home-hero__hashtag { font-size: .92rem; }
   .home-hero__footer { display: grid; grid-template-columns: 1fr auto; gap: .7rem; font-size: .54rem; }
   .home-hero__footer span:last-child { grid-column: 1 / -1; border-top: 1px solid rgb(255 255 255 / .12); padding-top: .65rem; }
   .session-countdown-band { background: var(--paper); }
@@ -242,9 +237,7 @@ button, input, textarea, select { font: inherit; }
 }
 
 @media (min-width: 640px) {
-  .home-hero__content { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 38rem; }
-  .home-hero__image { width: 40vw; }
-  .home-hero__image .home-hero__hashtag { font-size: clamp(.72rem, 1.1vw, 1.35rem); }
+  .home-hero__content { grid-template-columns: minmax(0, 1fr); min-height: 38rem; }
   .home-hero__footer { gap: 2rem; }
   .team-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-routes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -271,7 +264,7 @@ button, input, textarea, select { font: inherit; }
   .home-hero__inner { min-height: calc(100svh - var(--nav-height)); padding-block: 1.2vw 1.4vw; }
   .home-hero__eyebrow, .home-hero__footer { gap: .5vw 1.2vw; font-size: .64vw; }
   .home-hero__eyebrow span + span::before { margin-inline: .75vw; }
-  .home-hero__content { min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(26vw, 1fr); gap: 4.5vw; padding-block: 3.6vw; }
+  .home-hero__content { min-height: 0; grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 3.6vw; }
   .home-hero__overline { margin-bottom: 1.2vw; font-size: .72vw; }
   .home-hero__wordmark { gap: .8vw; }
   .home-hero h1 { font-size: 13vw; }
@@ -281,7 +274,6 @@ button, input, textarea, select { font: inherit; }
   .hero-cta { min-height: 4rem; gap: .9rem; padding: 1.05rem 1.7rem; font-size: clamp(.85rem, .95vw, 1.05rem); }
   .hero-cta svg, .hero-link svg { width: clamp(.9rem, 1vw, 1.15rem); }
   .hero-link { font-size: .75vw; }
-  .home-hero__image span { margin-top: .7vw; font-size: clamp(.75rem, .85vw, .9rem); }
   .home-hero__footer { gap: 2vw; padding-top: 1vw; }
   .application-grid { gap: 1rem; }
 }
