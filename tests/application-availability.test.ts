@@ -7,8 +7,8 @@ test("closed applications fall back to the applications section", () => {
   const settings = structuredClone(DEFAULT_SETTINGS);
   settings.applicationsClosed = true;
 
-  assert.equal(getApplicationsDestination(), "/#applications");
-  assert.equal(getApplicationHref(settings, "delegate"), "/#applications");
+  assert.equal(getApplicationsDestination(), "/apply");
+  assert.equal(getApplicationHref(settings, "delegate"), "/apply");
 });
 
 test("an application can use its own safe external form URL", () => {

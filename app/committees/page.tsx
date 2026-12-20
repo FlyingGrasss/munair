@@ -9,19 +9,11 @@ import { ACADEMIC_PLACEHOLDERS, COMMITTEE_ACADEMICS } from "@/config/site-people
 import { COMMITTEE_DESIGNS } from "@/design/instagram/data";
 import { getPublicContent } from "@/lib/site-settings";
 import { pageMetadata } from "@/lib/seo";
-import type { PublicCommittee } from "@/types/conference";
+import { committeeLevel, own } from "@/lib/committee-display";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { settings } = await getPublicContent();
-  return pageMetadata({ settings, title: "Our Committees & Academic Team", description: "Explore the 10 committees and meet the academic team of MUNAIR'27 in İzmir, Türkiye.", path: "/committees" });
-}
-
-function committeeLevel(committee: PublicCommittee) {
-  const text = `${committee.description.split("·")[0]} ${COMMITTEE_DESIGNS[committee.slug]?.kicker ?? ""}`;
-  if (/beginner/i.test(text)) return "Beginner";
-  if (/intermediate/i.test(text)) return "Intermediate";
-  if (/advanced|ileri/i.test(text)) return "Advanced";
-  return "To be announced";
+  return pageMetadata({ settings, title: "Our Committees & Academic Team", description: "Explore the 10 committees and meet the academic team of MUNAIR'27 in Ä°zmir, TÃ¼rkiye.", path: "/committees" });
 }
 
 export default async function CommitteesPage() {
@@ -32,9 +24,10 @@ export default async function CommitteesPage() {
     <section id="committees" className="home-team"><div className="site-container">
       <div className="team-top"><SectionLabel index="01">Committees &amp; Academic Team</SectionLabel><h2>Our committees<br />&amp; academic team.</h2></div>
       <div className="committee-features">{committees.map((committee, index) => {
-        const design = COMMITTEE_DESIGNS[committee.slug];
+        const design = own(COMMITTEE_DESIGNS, committee.slug);
         const agenda = design?.agenda[0] ?? "To be announced";
-        const academics = COMMITTEE_ACADEMICS[committee.slug]?.length ? COMMITTEE_ACADEMICS[committee.slug] : ACADEMIC_PLACEHOLDERS;
+        const assigned = own(COMMITTEE_ACADEMICS, committee.slug);
+        const academics = assigned?.length ? assigned : ACADEMIC_PLACEHOLDERS;
         return <FadeIn key={committee.id} delay={Math.min(index, 3) * 45}><article className="committee-feature">
           <Link href={`/committees/${committee.slug}`} className="committee-feature__main">
             <div className="committee-feature__image"><Image src={committee.imageUrl || design?.image || "/munair_logo_plate.jpg"} alt={`${committee.name} committee`} fill unoptimized sizes="(max-width: 1023px) 100vw, 58vw" className={committee.imageUrl || design?.image ? "team-photo" : "logo-placeholder"} /></div>
@@ -42,7 +35,7 @@ export default async function CommitteesPage() {
               <span>{String(index + 1).padStart(2, "0")}</span>
               <div>
                 <h3>{committee.name}</h3>
-                <dl><div><dt>Agenda</dt><dd>{agenda}</dd></div><div><dt>Level</dt><dd>{committeeLevel(committee)}</dd></div></dl>
+                <dl><div><dt>Agenda</dt><dd>{agenda}</dd></div><div><dt>Level</dt><dd>{committeeLevel(committee.description, design?.kicker)}</dd></div></dl>
               </div>
               <ArrowUpRight aria-hidden="true" />
             </div>

@@ -2,7 +2,7 @@ import type { SiteSettings } from "@/types/conference";
 import { isSafeDocumentUrl } from "../documents.ts";
 
 export function getApplicationsDestination() {
-  return "/#applications";
+  return "/apply";
 }
 
 export function getExternalApplicationDestination(settings: SiteSettings, applicationId: string) {
