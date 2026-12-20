@@ -123,7 +123,7 @@ button, input, textarea, select { font: inherit; }
 .letter-copy h2 em { color: var(--blue-dark); font-weight: 400; }
 .letter-copy > p { max-width: 38rem; margin: 0 0 1.15rem; color: var(--muted); font-size: .92rem; line-height: 1.8; }
 .letter-copy > .letter-opening { color: var(--ink); font-weight: 800; }
-.letter-author { display: inline-block; margin-top: 1rem; border-left: 3px solid var(--blue); padding-left: .9rem; font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.letter-author { display: inline-block; margin-top: 1rem; margin-right: 1.75rem; border-left: 3px solid var(--blue); padding-left: .9rem; font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 
 .home-team { background: var(--paper); }
 .team-top h2 { letter-spacing: -.015em; line-height: 1; }
@@ -438,7 +438,12 @@ button, input, textarea, select { font: inherit; }
 @media (min-width: 1024px) {
   .venue-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem); }
 }
-.rules-file { margin-top: 2rem; }
-.rules-file p { margin: 0; color: var(--muted); font-size: .9rem; font-style: italic; }
-.rules-file .hero-cta { display: inline-flex; width: fit-content; }
-.rules-file .hero-cta svg { width: 1.1rem; }
+.rules-file { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; margin: 2.5rem 0 1.25rem; border: 1px solid rgb(18 29 47 / .14); background: rgb(255 255 255 / .7); padding: 1.25rem 1.5rem; }
+.rules-file__info { display: flex; min-width: 0; align-items: center; gap: 1.1rem; }
+.rules-file__icon { display: grid; width: 3.25rem; height: 3.9rem; flex: none; place-items: center; background: var(--navy); color: white; }
+.rules-file__icon svg { width: 1.5rem; height: 1.5rem; }
+.rules-file h3 { margin: 0; font-family: var(--display-font); font-size: 1.5rem; font-weight: 400; line-height: 1.1; }
+.rules-file p { margin: .35rem 0 0; color: var(--muted); font-size: .62rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.rules-file__button { display: inline-flex; min-height: 3.25rem; align-items: center; gap: .75rem; border: 0; background: var(--blue); padding: .9rem 1.5rem; color: white; font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: background .2s ease; }
+.rules-file__button:hover { background: var(--blue-dark); }
+.rules-file__button svg { width: 1.1rem; height: 1.1rem; }
