@@ -16,7 +16,7 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
             <h2>See you<br />above the clouds.</h2>
           </div>
           <div className="footer-side">
-            <div className="footer-logo"><Image src="/design/instagram/stay-photo-transparent.png" alt="MUNAIR globe and wings emblem" width={1118} height={313} /></div>
+            <div className="footer-logo"><Image src="/design/instagram/stay-photo-transparent.png" alt="MUNAIR globe and wings emblem" width={1118} height={313} /><span className="footer-logo__hashtag">{conference.hashtag}</span></div>
             <div className="footer-routes">
               <div><span>Follow</span><Link href={conference.instagramUrl} target="_blank" rel="noreferrer">{conference.instagramHandle} <ArrowUpRight aria-hidden="true" /></Link></div>
               <div><span>Contact</span><Link href={`mailto:${conference.contactEmail}`}>{conference.contactEmail} <ArrowUpRight aria-hidden="true" /></Link></div>
