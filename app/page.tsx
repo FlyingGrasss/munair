@@ -23,7 +23,7 @@ export default async function Home() {
     <section id="top" className="home-hero">
       <div className="home-hero__wash" aria-hidden="true" />
       <div className="site-container home-hero__inner">
-        <div className="home-hero__eyebrow"><span>Air Model United Nations</span><span>3rd official session</span><span>Ä°ZMÄ°R, TÃœRKÄ°YE</span></div>
+        <div className="home-hero__eyebrow"><span>Air Model United Nations</span><span>3rd official session</span><span>İZMİR, TÜRKİYE</span></div>
         <div className="home-hero__content">
           <FadeIn className="home-hero__copy" delay={80} direction="none">
             <p className="home-hero__overline">{conference.hashtag}</p>
@@ -62,7 +62,7 @@ export default async function Home() {
     </div></section>
 
     <section id="faq" className="page-section page-section--dark faq-section"><div className="site-container">
-      <div className="info-top info-top--dark"><SectionLabel index="03">FAQ</SectionLabel><h2>Questions,<br /><em>answered.</em></h2><p>Everything you need to know before you arrive in Ä°zmir.</p></div>
+      <div className="info-top info-top--dark"><SectionLabel index="03">FAQ</SectionLabel><h2>Questions,<br /><em>answered.</em></h2><p>Everything you need to know before you arrive in İzmir.</p></div>
       <div className="faq-list">{FAQS.map((faq) => <details key={faq.question} className="faq-item"><summary><span>{faq.question}</span><Plus aria-hidden="true" /></summary><div className="faq-answer"><p>{faq.answer}</p></div></details>)}</div>
     </div></section>
   </>;

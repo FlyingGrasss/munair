@@ -13,7 +13,7 @@ import { committeeLevel, own } from "@/lib/committee-display";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { settings } = await getPublicContent();
-  return pageMetadata({ settings, title: "Our Committees & Academic Team", description: "Explore the 10 committees and meet the academic team of MUNAIR'27 in Ä°zmir, TÃ¼rkiye.", path: "/committees" });
+  return pageMetadata({ settings, title: "Our Committees & Academic Team", description: "Explore the 10 committees and meet the academic team of MUNAIR'27 in İzmir, Türkiye.", path: "/committees" });
 }
 
 export default async function CommitteesPage() {
