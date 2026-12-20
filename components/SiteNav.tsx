@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Building2, Compass, FilePenLine, Landmark, MapPin, Menu, UsersRound } from "lucide-react";
+import { ArrowUpRight, Building2, FilePenLine, Landmark, MapPin, Menu, UsersRound } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -10,12 +10,11 @@ import { DialogContent, DialogRoot, DialogTrigger } from "@/components/ui/dialog
 import { cn } from "@/lib/utils";
 
 const links: ReadonlyArray<{ href: string; label: string; icon: LucideIcon; match?: string[] }> = [
-  { href: "/", label: "Home", icon: Compass },
-  { href: "/exec", label: "Exec", icon: UsersRound, match: ["/exec", "/team"] },
-  { href: "/committees", label: "Committees", icon: Landmark },
-  { href: "/organization", label: "Organization", icon: Building2 },
-  { href: "/apply", label: "Apply", icon: FilePenLine, match: ["/apply"] },
-  { href: "/schedule", label: "Schedule & Venue", icon: MapPin },
+  { href: "/exec", label: "Our Executive Team", icon: UsersRound, match: ["/exec", "/team"] },
+  { href: "/committees", label: "Our Committees & Academic Team", icon: Landmark },
+  { href: "/organization", label: "Our Organizing Team", icon: Building2 },
+  { href: "/apply", label: "Applications", icon: FilePenLine, match: ["/apply"] },
+  { href: "/schedule", label: "Schedule & Venue & Transportation", icon: MapPin },
 ];
 
 export default function SiteNav({ enabled }: { enabled: Record<string, boolean> }) {
