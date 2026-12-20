@@ -1,26 +1,27 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
-// Preview any pair with ?font=<name> on any page, e.g. /?font=playfair. Kept for the session
-// (also across full page loads) until ?font=default clears it. No parameter = the site default (DM).
+// A font preview applies only to the current URL, e.g. /?font=playfair.
+// Anyone arriving without a valid ?font= value gets the site default (DM Serif + DM Sans).
 const variants = new Set(["current", "dm", "bodoni", "playfair", "cormorant", "baskerville", "sora"]);
-const KEY = "munair-font";
 
 export default function FontVariant() {
+  const pathname = usePathname();
+
   useEffect(() => {
-    const param = new URLSearchParams(window.location.search).get("font");
-    let value: string | null = null;
+    // Clear the persisted preview left by the previous session-based implementation.
     try {
-      if (param === "default") window.sessionStorage.removeItem(KEY);
-      else if (param && variants.has(param)) window.sessionStorage.setItem(KEY, param);
-      value = window.sessionStorage.getItem(KEY);
+      window.sessionStorage.removeItem("munair-font");
     } catch {
-      value = param;
+      // Storage can be unavailable; the URL-only behavior below still applies.
     }
+
+    const value = new URLSearchParams(window.location.search).get("font");
     if (value && variants.has(value)) document.documentElement.dataset.font = value;
     else delete document.documentElement.dataset.font;
-  }, []);
+  }, [pathname]);
 
   return null;
 }
