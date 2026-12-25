@@ -1,6 +1,7 @@
 import { connection } from "next/server";
+import { prisma } from "@/lib/prisma";
 
-// Daily Vercel cron: one REST request keeps the free Supabase project from pausing.
+// Daily Vercel cron: one database query keeps the free Supabase project from pausing.
 export async function GET(request: Request) {
   await connection();
 
@@ -10,16 +11,7 @@ export async function GET(request: Request) {
   }
 
   try {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
-    const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    if (!supabaseUrl || !serviceRoleKey) throw new Error("Supabase is not configured");
-    const response = await fetch(`${supabaseUrl}/rest/v1/`, {
-      headers: { apikey: serviceRoleKey, Authorization: `Bearer ${serviceRoleKey}` },
-      cache: "no-store",
-      signal: AbortSignal.timeout(10_000),
-    });
-    if (!response.ok) throw new Error("Supabase request failed");
-    await response.body?.cancel();
+    await prisma.$queryRaw`SELECT 1`;
     return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
   } catch {
     return Response.json({ error: "keepalive failed" }, { status: 500, headers: { "cache-control": "no-store" } });
