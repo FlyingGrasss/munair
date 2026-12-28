@@ -6,6 +6,7 @@ import FadeIn from "@/components/FadeIn";
 import PageHero from "@/components/PageHero";
 import SectionLabel from "@/components/SectionLabel";
 import { ACADEMIC_PLACEHOLDERS, COMMITTEE_ACADEMICS } from "@/config/site-people";
+import { committeePost, sortByPost } from "@/config/committee-posts";
 import { COMMITTEE_DESIGNS } from "@/design/instagram/data";
 import { getPublicContent } from "@/lib/site-settings";
 import { pageMetadata } from "@/lib/seo";
@@ -23,14 +24,16 @@ export default async function CommitteesPage() {
     <PageHero index="03" eyebrow="Our Committees & Academic Team" title={<>Choose a question<br />worth arguing for.</>} description="Ten committees across beginner, intermediate, and advanced levels, each guided by its academic team." />
     <section id="committees" className="home-team"><div className="site-container">
       <div className="team-top"><SectionLabel index="01">Committees &amp; Academic Team</SectionLabel><h2>Our committees<br />&amp; academic team.</h2></div>
-      <div className="committee-features">{committees.map((committee, index) => {
+      <div className="committee-features">{sortByPost(committees).map((committee, index) => {
         const design = own(COMMITTEE_DESIGNS, committee.slug);
-        const agenda = design?.agenda[0] ?? "To be announced";
+        const post = committeePost(committee.slug);
+        const image = committee.imageUrl || post?.image;
+        const agenda = post?.agenda ?? "To be announced";
         const assigned = own(COMMITTEE_ACADEMICS, committee.slug);
         const academics = assigned?.length ? assigned : ACADEMIC_PLACEHOLDERS;
         return <FadeIn key={committee.id} delay={Math.min(index, 3) * 45}><article className="committee-feature">
           <Link href={`/committees/${committee.slug}`} className="committee-feature__main">
-            <div className="committee-feature__image"><Image src={committee.imageUrl || design?.image || "/munair_logo_plate.jpg"} alt={`${committee.name} committee`} fill unoptimized sizes="(max-width: 1023px) 100vw, 58vw" className={committee.imageUrl || design?.image ? "team-photo" : "logo-placeholder"} /></div>
+            <div className={`committee-feature__image${image && image === post?.image ? ` committee-feature__image--${post.wide ? "wide" : "post"}` : ""}`}><Image src={image || "/munair_logo_plate.jpg"} alt={`${committee.name} committee`} fill unoptimized sizes="(max-width: 1023px) 100vw, 58vw" className={image ? "team-photo" : "logo-placeholder"} /></div>
             <div className="committee-feature__meta">
               <span>{String(index + 1).padStart(2, "0")}</span>
               <div>

@@ -381,6 +381,12 @@ button, input, textarea, select { font: inherit; }
 .committee-feature__image { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--night); }
 .committee-feature__image img { object-fit: contain; padding: 1rem; mix-blend-mode: screen; transition: transform .6s ease; }
 .committee-feature__image img.team-photo { object-fit: cover; padding: 0; mix-blend-mode: normal; }
+.committee-feature__image--post { aspect-ratio: 3 / 4; }
+.committee-feature__image--wide { aspect-ratio: 9 / 4; }
+@media (min-width: 768px) {
+  .committee-feature__image--post { aspect-ratio: 16 / 10; }
+  .committee-feature__image--post img.team-photo { object-fit: contain; }
+}
 .committee-feature__main:hover .committee-feature__image img { transform: scale(1.03); }
 .committee-feature__meta { display: grid; grid-template-columns: 1.5rem 1fr auto; gap: .7rem; align-items: start; padding-top: 1rem; }
 .committee-feature__meta > span { padding-top: .5rem; color: var(--blue); font-size: .6rem; font-weight: 800; }
