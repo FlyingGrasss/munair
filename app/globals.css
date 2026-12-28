@@ -383,19 +383,22 @@ button, input, textarea, select { font: inherit; }
 .committee-feature__image img.team-photo { object-fit: cover; padding: 0; mix-blend-mode: normal; }
 .committee-feature__image--post { aspect-ratio: 3 / 4; }
 .committee-feature__image--wide { aspect-ratio: 9 / 4; }
-@media (min-width: 768px) {
-  .committee-feature__image--post { aspect-ratio: 16 / 10; }
-  .committee-feature__image--post img.team-photo { object-fit: contain; }
-}
 .committee-feature__main:hover .committee-feature__image img { transform: scale(1.03); }
-.committee-feature__meta { display: grid; grid-template-columns: 1.5rem 1fr auto; gap: .7rem; align-items: start; padding-top: 1rem; }
-.committee-feature__meta > span { padding-top: .5rem; color: var(--blue); font-size: .6rem; font-weight: 800; }
-.committee-feature__meta h3 { margin: 0; font-family: var(--display-font); font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 400; letter-spacing: -.015em; line-height: 1; }
-.committee-feature__meta dl { display: grid; gap: .6rem; margin: 1rem 0 0; }
-.committee-feature__meta dt { color: var(--blue); font-size: .6rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-.committee-feature__meta dd { margin: .15rem 0 0; color: var(--ink); font-size: .95rem; line-height: 1.5; }
-.committee-feature__meta > svg { width: 1.2rem; margin-top: .6rem; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
-.committee-feature__main:hover .committee-feature__meta > svg { transform: translate3d(.25rem, -.25rem, 0); }
+.committee-feature__lead { min-width: 0; }
+.committee-feature__meta, .committee-feature__head { display: grid; grid-template-columns: 1.5rem 1fr; gap: .7rem; align-items: start; }
+.committee-feature__meta { padding-top: 1rem; }
+.committee-feature__head { padding-top: .9rem; }
+.committee-feature__meta > span, .committee-feature__head > span { padding-top: .5rem; color: var(--blue); font-size: .6rem; font-weight: 800; }
+.committee-feature__meta h3, .committee-feature__head h3 { margin: 0; font-family: var(--display-font); font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 400; letter-spacing: -.015em; line-height: 1; }
+.committee-feature__head h3 { font-size: clamp(1.6rem, 3vw, 2.3rem); overflow-wrap: anywhere; }
+.committee-feature__meta h3 a, .committee-feature__head h3 a { color: inherit; text-decoration: none; }
+.committee-feature__facts { display: grid; gap: .9rem; margin: 0; }
+.committee-feature__meta .committee-feature__facts { margin: 1rem 0 0; }
+.committee-feature__facts dt { color: var(--blue); font-size: .6rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.committee-feature__facts dd { margin: .15rem 0 0; color: var(--ink); font-size: .95rem; line-height: 1.5; }
+.committee-feature__docs { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+.committee-feature__docs a { border-bottom: 1px solid var(--ink); font-weight: 700; }
+.committee-feature__side { display: grid; align-content: start; gap: clamp(1.5rem, 2.5vw, 2.25rem); min-width: 0; }
 .committee-feature__academics { display: grid; align-content: start; gap: 1.25rem; min-width: 0; }
 .committee-feature__label { margin: 0; color: var(--muted); font-size: .62rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
 .academic-person { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; align-items: center; }
@@ -405,7 +408,8 @@ button, input, textarea, select { font: inherit; }
 .academic-person h4 { margin: 0; font-family: var(--display-font); font-size: 1.35rem; font-weight: 400; line-height: 1.1; }
 .academic-person p { margin: .35rem 0 0; color: var(--muted); font-size: .6rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
 @media (min-width: 1024px) {
-  .committee-feature { grid-template-columns: minmax(0, 1.9fr) minmax(15rem, 1fr); gap: clamp(2rem, 4vw, 4rem); }
+  .committee-feature--wide { grid-template-columns: minmax(0, 1.9fr) minmax(15rem, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
+  .committee-feature--split { grid-template-columns: minmax(17rem, 23rem) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: start; }
   .academic-person { grid-template-columns: 8.5rem 1fr; }
 }
 

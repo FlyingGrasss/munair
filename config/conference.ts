@@ -3,7 +3,7 @@ import type { ApplicationType, PublicCommittee, PublicTeamMember, QuestionDefini
 const grades = ["Preparation Grade", "9th Grade", "10th Grade", "11th Grade", "12th Grade", "Graduate"];
 const englishLevels = ["Beginner", "Intermediate", "Advanced", "Fluent"];
 const dietary = ["No preference", "Vegetarian", "Vegan", "Gluten-free", "Dairy-free", "Other"];
-const committees = ["UNFCCC", "ITU", "UN Women", "IATA", "TUA", "ICAO", "G20", "International Court", "TBMM", "F-JCC: House of the Dragons"];
+const committees = ["UNFCCC", "ITU", "UN Women", "IATA", "TUA", "ICAO", "G20", "International Court of Justice", "TBMM", "F-JCC: House of the Dragon"];
 
 const q = (id: string, label: string, type: QuestionDefinition["type"] = "shortText", required = false, extra: Partial<QuestionDefinition> = {}): QuestionDefinition =>
   ({ id, label, type, required, ...extra });
@@ -110,9 +110,9 @@ export const DEFAULT_COMMITTEES: PublicCommittee[] = [
   { id: -5, name: "TUA", slug: "tua", imageUrl: null, description: "Intermediate · Advancing Türkiye's space science and technology.", documents: [], updatedAt: defaultUpdatedAt },
   { id: -6, name: "ICAO", slug: "icao", imageUrl: null, description: "Beginner · Setting global standards for safe, secure and sustainable flight.", documents: [], updatedAt: defaultUpdatedAt },
   { id: -7, name: "G20", slug: "g20", imageUrl: null, description: "Intermediate · Coordinating global economic policy and cooperation.", documents: [], updatedAt: defaultUpdatedAt },
-  { id: -8, name: "International Court", slug: "court", imageUrl: null, description: "Advanced · Settling disputes between states under international law.", documents: [], updatedAt: defaultUpdatedAt },
+  { id: -8, name: "International Court of Justice", slug: "court", imageUrl: null, description: "Advanced · Settling disputes between states under international law.", documents: [], updatedAt: defaultUpdatedAt },
   { id: -9, name: "TBMM", slug: "tbmm", imageUrl: null, description: "İleri Seviye · Türkiye's national parliament and legislative authority.", documents: [], updatedAt: defaultUpdatedAt },
-  { id: -10, name: "F-JCC: House of the Dragons", slug: "house-of-the-dragons", imageUrl: null, description: "Advanced · A crisis simulation inside the world of House of the Dragons.", documents: [], updatedAt: defaultUpdatedAt },
+  { id: -10, name: "F-JCC: House of the Dragon", slug: "house-of-the-dragons", imageUrl: null, description: "Advanced · A crisis simulation inside the world of House of the Dragons.", documents: [], updatedAt: defaultUpdatedAt },
 ];
 
 export const DEFAULT_TEAM: PublicTeamMember[] = [
